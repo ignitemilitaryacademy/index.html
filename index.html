@@ -4,14 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <!-- Website Title -->
-    <title>National Defence Academy | Khadakwasla, Pune, India</title>
+    <title>Ignite Military Academy | Dehradun, Uttarakhand | India</title>
 
-    <!-- CHANGE FAVICON IMAGE HERE (Apni favicon image ka path ya URL href="" mein dalein) -->
-    <link rel="icon" type="image/png" href="https://upload.wikimedia.org/wikipedia/commons/0/0f/Ima_dehradun_logo.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%238B0000'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23E2E8F0' stroke-width='4'/%3E%3Cpath d='M18 18 L46 46 M46 18 L18 46' stroke='%23E2E8F0' stroke-width='3.5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23E2E8F0'/%3E%3C/svg%3E">
+    <!-- CHANGE FAVICON IMAGE HERE -->
+    <link rel="icon" type="image/png" href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhNWJpfCXSmITCdwLZ9PnilKqHZOReCRJSAU87pWhuvJnlDY8wj-BWnk6F_EKiwelXBjInjlKUjpuCLepvNJGUatIQ3cXuYbwwNRcNYxg8CNMltEWqIu9R7U9NKZc1gCsmsLbypGTy4ruj-eAmORRFkYuX2DmhowSlFCghLDUW_XUQkW4dsi2q1fxLG5omz/s1600/IMA.png=w0-h0-p-k-no-nu">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Font Awesome CDN for Back Icon -->
+    <!-- Font Awesome CDN for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,7 +22,8 @@
         /* =========================================================
            GLOBAL SILENT ANTI-COPY, ANTI-SELECT & ANTI-SAVE SECURITY
            ========================================================= */
-        * {
+        *, *::before, *::after {
+            box-sizing: border-box;
             -webkit-user-select: none !important;
             -moz-user-select: none !important;
             -ms-user-select: none !important;
@@ -35,37 +36,37 @@
             height: 100%;
             margin: 0;
             padding: 0;
-            font-family: 'Roboto', sans-serif;
-            background-color: #E2E8F0; /* Steel Grey Light Surface */
-            color: #1A202C;
+            font-family: 'Times New Roman', sans-serif;
+            background-color: #ffffff; 
+            color: #8A9A5B;
             overflow-x: hidden;
         }
 
         .nda-title-font {
-            font-family: 'Oswald', sans-serif;
+            font-family: 'Poppins', sans-serif;
             letter-spacing: 0.02em;
         }
 
         /* Steel Grey Top Utility Bar */
         .nda-top-bar {
-            background-color: #2D3748;
-            border-bottom: 1px solid #4A5568;
+            background-color: #8A9A5B;
+            border-bottom: 1px solid #8A9A5B;
         }
 
-        /* Blood Red Main Header & Footer */
+        /* Blood Red Main Header */
         .nda-main-header {
-            background: linear-gradient(90deg, #6E0000 0%, #8B0000 50%, #6E0000 100%);
-            border-bottom: 3px solid #4A5568;
+            background: linear-gradient(90deg, #6E0000 0%, #8B0000 50%, #8A9A5B 100%);
+            border-bottom: 3px solid #8A9A5B;
         }
 
         /* Deep Steel Grey Navbar */
         .nda-navbar {
-            background-color: #374151;
-            border-bottom: 2px solid #8B0000;
+            background-color: #8A9A5B;
+            border-bottom: 2px solid #0D0D0D;
             box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
         }
 
-        /* Protected Image Wrapper to silently block Right-Click, Drag & Long-Press Save */
+        /* Protected Image Wrapper */
         .protected-img-box {
             position: relative;
             display: inline-flex;
@@ -88,6 +89,67 @@
             background: transparent;
         }
 
+        /* Responsive Full-Aspect Banner Container */
+        .nda-banner-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 100%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #8A9A5B;
+        }
+
+        .nda-banner-img {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            max-height: 520px;
+            object-fit: contain;
+            object-position: center;
+        }
+
+        @media (max-width: 639px) {
+            .nda-banner-img {
+                max-height: 280px;
+            }
+        }
+
+        /* =========================================================
+           SIMULTANEOUS TYPEWRITER + RIGHT SLIDE ANIMATION
+           ========================================================= */
+        .anim-container {
+            overflow: hidden;
+            position: relative;
+            min-height: 72px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        @media (min-width: 640px) {
+            .anim-container {
+                min-height: 98px;
+            }
+        }
+
+        .anim-line {
+            transform: translateX(0);
+            opacity: 1;
+            transition: transform 0.8s ease-in, opacity 0.65s ease-in;
+        }
+
+        .slide-out-right {
+            transform: translateX(125%);
+            opacity: 0;
+        }
+
+        .no-transition {
+            transition: none !important;
+        }
+
         /* Print protection */
         @media print {
             body {
@@ -99,11 +161,31 @@
 <body class="flex flex-col min-h-screen" oncontextmenu="return false;" onselectstart="return false;" ondragstart="return false;">
 
     <!-- =========================================================
-         1. TOP BAR (STEEL GREY): INDIAN FLAG + OFFICIAL PORTAL & 24H CLOCK
+         LOADING SPINNER OVERLAY (10 MINUTES ON BACK CLICK)
+         ========================================================= -->
+    <div id="loading-overlay" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex-col items-center justify-center">
+        <div class="w-14 h-14 border-4 border-gray-300 border-t-[#8B0000] rounded-full animate-spin mb-4"></div>
+        <p class="text-white text-lg sm:text-xl font-semibold tracking-wider animate-pulse" style="font-family: 'Roboto', sans-serif;">
+            Please wait...
+        </p>
+    </div>
+
+    <!-- =========================================================
+         RED ERROR BOX (APPEARS AFTER 10 MIN FOR 2 SECONDS)
+         ========================================================= -->
+    <div id="error-box" class="fixed top-6 left-1/2 -translate-x-1/2 z-50 hidden bg-red-600 text-white px-6 py-3.5 rounded-lg shadow-2xl items-center gap-3">
+        <i class="fa-solid fa-circle-exclamation text-xl"></i>
+        <span class="font-semibold text-sm sm:text-base tracking-wide" style="font-family: 'Roboto', sans-serif;">
+            Error: Request timed out. Unable to process request.
+        </span>
+    </div>
+
+    <!-- =========================================================
+         1. TOP BAR: INDIAN FLAG + OFFICIAL PORTAL & 24H CLOCK
          ========================================================= -->
     <div class="nda-top-bar text-white py-2 px-3 sm:px-6 lg:px-10">
         <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
-            <!-- Left Side: Small Indian National Flag Image + Official Portal -->
+            <!-- Left Side: Small Indian National Flag Image -->
             <div class="inline-flex items-center gap-2">
                 <div class="protected-img-box w-[22px] h-[15px] rounded-[2px] overflow-hidden shadow-sm border border-gray-400/50">
                     <div class="protected-img-overlay"></div>
@@ -114,12 +196,12 @@
                         style="width: 22px; height: 15px; object-fit: cover;"
                     />
                 </div>
-                <span class="text-[11px] sm:text-xs text-gray-200 font-semibold tracking-wider uppercase whitespace-nowrap">
-                    Official Portal
+                <span class="text-[11px] sm:text-xs text-black font-semibold tracking-wider uppercase whitespace-nowrap">
+                    INDIA
                 </span>
             </div>
 
-            <!-- Right Side: Live 24-Hour Date & Time (Strict 24-Hour Format, NO AM/PM) -->
+            <!-- Right Side: Live 24-Hour Date & Time -->
             <div class="inline-flex items-center gap-1.5 sm:gap-2 bg-[#1A202C]/70 border border-gray-500/50 rounded-md px-2 sm:px-3 py-1 text-[11px] sm:text-sm font-mono font-semibold text-gray-100 shadow-inner whitespace-nowrap">
                 <i class="fa-regular fa-clock text-red-400" aria-hidden="true"></i>
                 <span id="live-datetime-24h">03 Dec 2026 | 14:17:00</span>
@@ -128,38 +210,34 @@
     </div>
 
     <!-- =========================================================
-         2. MAIN HEADER (BLOOD RED): LEFT NDA IMAGE + TITLE + RIGHT ASHOKA IMAGE
+         2. MAIN HEADER: LEFT INSIGNIA + STACKED ANIMATED TEXT + RIGHT ASHOKA IMAGE
          ========================================================= -->
     <header class="nda-main-header py-3.5 sm:py-5 px-3 sm:px-6 lg:px-10 shadow-md">
         <div class="max-w-7xl mx-auto flex items-center justify-between gap-3 sm:gap-5">
-            <!-- Left Group: Clean Transparent PNG Insignia (No Border, No Shape, No Background, No Shadow) + Title -->
-            <div class="flex items-center gap-3 sm:gap-4 min-w-0">
-                <div class="protected-img-box w-[54px] h-[54px] sm:w-[82px] sm:h-[82px] md:w-[90px] md:h-[90px]">
+            <!-- Left Group: Clean Transparent PNG Insignia + Stacked Title & Tagline -->
+            <div class="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
+                <div class="protected-img-box w-[64px] h-[64px] sm:w-[82px] sm:h-[82px] md:w-[90px] md:h-[90px]">
                     <div class="protected-img-overlay"></div>
                     <img
-                        src="https://upload.wikimedia.org/wikipedia/commons/8/81/Indian_Army_Insignia.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original"
+                        src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgyLHhCwTIJbne8zhgiLUkRFwN7PV1EPPruRhMjVYnpV8YRa0_-0hX0U16xQcmUmEI072SiaBuHm3pIFhrvXOo0RuzkgHSW1dP5FVPZuT33nW7vFALEa99qFz13fZFBvKivERdog_zPE-hVDvZ7NE2kQ7aCTqEz87Cc16Yq5LSF1DVna8jv5m8AA4wr4QmM/s1600/Copy%20of%20SGMC%20NEW.png=w0-h0-p-k-no-nu"
                         alt="Indian Army Insignia"
                         draggable="false"
                         class="w-full h-full object-contain"
                     />
                 </div>
 
-                <!-- Academy Name & Location (Generous line-height & bottom padding so 'y' and 'g' never clip) -->
-                <div class="flex flex-col justify-center min-w-0 py-1 overflow-visible">
-                    <h1 class="nda-title-font text-lg sm:text-4xl md:text-[42px] font-semibold text-white leading-[1.35] pb-1.5 whitespace-nowrap">
-                        National Defence Academy
-                    </h1>
-                    <p class="nda-title-font text-xs sm:text-lg md:text-xl font-medium text-gray-200 tracking-wide leading-[1.35] pb-0.5 whitespace-nowrap">
-                        Khadakwasla, Pune, India
-                    </p>
+                <!-- Top: Ignite Military Academy | Bottom: हर कदम देश के नाम -->
+                <div class="anim-container min-w-0 flex-1 py-1">
+                    <h1 id="animated-title" class="anim-line nda-title-font text-lg sm:text-4xl md:text-[42px] font-semibold text-white leading-[1.25] pb-1 whitespace-nowrap"></h1>
+                    <p id="animated-tagline" class="anim-line nda-title-font text-xs sm:text-lg md:text-xl font-extrabold text-gray-200 tracking-wide leading-[1.3] whitespace-nowrap" style="font-family: 'Kohinoor Devanagari', 'Nirmala UI', 'Mangal', sans-serif;"></p>
                 </div>
             </div>
 
-            <!-- Right Side: Ashoka Emblem Image (Clean, No Border, No Background, No Shadow) -->
-            <div class="protected-img-box w-[44px] h-[52px] sm:w-[64px] sm:h-[78px]">
+            <!-- Right Side: Ashoka Emblem Image -->
+            <div class="protected-img-box w-[44px] h-[82px] sm:w-[64px] sm:h-[78px]">
                 <div class="protected-img-overlay"></div>
                 <img
-                    src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Emblem_of_India_%28gold%29.svg/1920px-Emblem_of_India_%28gold%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail"
+                    src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhNWJpfCXSmITCdwLZ9PnilKqHZOReCRJSAU87pWhuvJnlDY8wj-BWnk6F_EKiwelXBjInjlKUjpuCLepvNJGUatIQ3cXuYbwwNRcNYxg8CNMltEWqIu9R7U9NKZc1gCsmsLbypGTy4ruj-eAmORRFkYuX2DmhowSlFCghLDUW_XUQkW4dsi2q1fxLG5omz/s1600/IMA.png=w0-h0-p-k-no-nu"
                     alt="Ashoka Emblem"
                     draggable="false"
                     class="w-full h-full object-contain"
@@ -169,32 +247,33 @@
     </header>
 
     <!-- =========================================================
-         3. NAVBAR (STEEL GREY): RIGHT-ALIGNED BACK LINK -> www.gla.ac.in
+         3. NAVBAR: RIGHT-ALIGNED BACK BUTTON
          ========================================================= -->
     <nav class="nda-navbar py-2 px-3 sm:px-6 lg:px-10" aria-label="Primary Navigation">
         <div class="max-w-7xl mx-auto flex items-center justify-end">
-            <a
-                href="https://www.gla.ac.in"
-                class="inline-flex items-center gap-2 bg-[#8B0000] hover:bg-[#9B111E] active:scale-95 text-white font-semibold text-xs sm:text-sm px-4 py-1.5 sm:py-2 rounded-lg border border-gray-400/60 shadow transition duration-150 cursor-pointer no-underline"
+            <button
+                type="button"
+                id="back-btn"
+                class="inline-flex items-center gap-2 bg-[#8B0000] hover:bg-[#9B111E] active:scale-95 text-white font-semibold text-xs sm:text-sm px-4 py-1.5 sm:py-2 rounded-lg border border-gray-400/60 shadow transition duration-150 cursor-pointer"
                 title="Back to Website"
             >
                 <i class="fa-solid fa-arrow-left text-gray-200" aria-hidden="true"></i>
                 <span>Back</span>
-            </a>
+            </button>
         </div>
     </nav>
 
     <!-- =========================================================
-         4. HEADER BANNER IMAGE (SAME LOOK ON DESKTOP & MOBILE VIEW)
+         4. HEADER BANNER IMAGE
          ========================================================= -->
-    <section aria-label="Academy Banner" class="w-full bg-[#2D3748] border-b-2 border-[#8B0000] shadow-md">
-        <div class="protected-img-box w-full h-[185px] sm:h-[290px] md:h-[360px] lg:h-[420px] overflow-hidden block">
+    <section aria-label="Academy Banner" class="w-full bg-[#1F2937] border-b-2 border-[#0D0D0D] shadow-md">
+        <div class="nda-banner-wrapper">
             <div class="protected-img-overlay"></div>
             <img
-                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRRlpYKJhiaATmW5FjG4nZT_O3lt87lJ2kP24cU4WnL_wJn-GtuTILlDHdP&s=10"
-                alt="National Defence Academy Campus Banner"
+                src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgKcd9QuR4VbgA4Ey9IYch8HVNLVB_H67xBlzx-MZodE55OYxMm-0E0nfCS6uizep2OlWfYEoFmSUrnwBfNc8K8mlmK6epJqVsDQ8OfFLISVGFAlZx3CLUL37fnsF1uDC2rpJEcf_nZYtAPV91CXhGnlkwzJx8sO8g4KcWjPOkSJ4n3h3sz5hrwqKFuFzx1/s1600/Cadet%20Training%20and%20Assessment%20Montage.png"
+                alt="Cadet Training and Assessment Montage"
                 draggable="false"
-                class="w-full h-full object-cover object-center"
+                class="nda-banner-img"
             />
         </div>
     </section>
@@ -204,12 +283,12 @@
          ========================================================= -->
     <main class="flex-grow max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-10 py-6 sm:py-10 space-y-6 sm:space-y-8">
 
-        <!-- SECTION A: CLEAN VERTICAL TABLE (BLOOD RED & STEEL GREY) -->
-        <section aria-label="Officer Service Details Table" class="bg-white rounded-xl shadow-md border-2 border-[#4A5568] overflow-hidden">
+        <!-- SECTION A: CLEAN VERTICAL TABLE -->
+        <section aria-label="Officer Service Details Table" class="bg-white rounded-xl shadow-md border-2 border-[#0D0D0D] overflow-hidden">
             <table class="w-full text-left border-collapse">
-                <tbody class="divide-y divide-[#CBD5E0] text-xs sm:text-sm text-gray-800">
+                <tbody class="divide-y divide-[#0D0D0D] text-xs sm:text-sm text-gray-800">
                     <tr class="hover:bg-gray-100/80 transition-colors">
-                        <th scope="row" class="w-1/3 sm:w-1/4 py-3.5 px-4 sm:px-6 bg-[#2D3748] font-bold text-white border-r border-[#4A5568] align-top">
+                        <th scope="row" class="w-1/3 sm:w-1/4 py-3.5 px-4 sm:px-6 bg-[#8A9A5B] font-bold text-black border-r border-[#0D0D0D] align-top">
                             Service Number
                         </th>
                         <td class="py-3.5 px-4 sm:px-6 font-bold text-[#8B0000] bg-gray-50">
@@ -217,7 +296,7 @@
                         </td>
                     </tr>
                     <tr class="hover:bg-gray-100/80 transition-colors">
-                        <th scope="row" class="w-1/3 sm:w-1/4 py-3.5 px-4 sm:px-6 bg-[#2D3748] font-bold text-white border-r border-[#4A5568] align-top">
+                        <th scope="row" class="w-1/3 sm:w-1/4 py-3.5 px-4 sm:px-6 bg-[#8A9A5B] font-bold text-black border-r border-[#0D0D0D] align-top">
                             Officer Name
                         </th>
                         <td class="py-3.5 px-4 sm:px-6 font-semibold text-gray-900">
@@ -225,7 +304,7 @@
                         </td>
                     </tr>
                     <tr class="hover:bg-gray-100/80 transition-colors">
-                        <th scope="row" class="w-1/3 sm:w-1/4 py-3.5 px-4 sm:px-6 bg-[#2D3748] font-bold text-white border-r border-[#4A5568] align-top">
+                        <th scope="row" class="w-1/3 sm:w-1/4 py-3.5 px-4 sm:px-6 bg-[#8A9A5B] font-bold text-black border-r border-[#0D0D0D] align-top">
                             Arm / Service
                         </th>
                         <td class="py-3.5 px-4 sm:px-6 font-semibold text-gray-900 bg-gray-50">
@@ -237,33 +316,33 @@
         </section>
 
         <!-- SECTION B: FORMATTED OFFICER CONTENT BLOCK BELOW TABLE -->
-        <section aria-label="Officer Service Statement" class="bg-white rounded-xl shadow-md border border-[#4A5568] p-5 sm:p-8 border-l-4 border-l-[#8B0000]">
+        <section aria-label="Officer Service Statement" class="bg-white rounded-xl shadow-md border border-[#8A9A5B] p-5 sm:p-8 border-l-4 border-l-[#8A9A5B]">
             <p class="text-sm sm:text-base text-gray-800 leading-relaxed font-medium">
-                IC-85497X is the Indian Army personal service number assigned to an officer named <strong class="text-gray-950">Keshav Kumar</strong> from the Infantry (abbreviated as <strong class="text-gray-950">INF</strong>).
+                <strong class="text-gray-950">IC-85497X</strong> is the Indian Army personal service number assigned to an officer named <strong class="text-gray-950">Keshav Kumar</strong> from the Infantry (abbreviated as <strong class="text-gray-950">INF</strong>).
             </p>
         </section>
 
     </main>
 
     <!-- =========================================================
-         6. FOOTER SECTION: CENTERED WHITE TEXT ON BLOOD RED & STEEL GREY
+         6. FOOTER SECTION: PURE BLACK BACKGROUND, WHITE TEXT, NO BORDER
          ========================================================= -->
-    <footer class="nda-main-header text-white py-5 px-4 sm:px-6 lg:px-10 mt-auto border-t-4 border-[#2D3748]">
+    <footer class="bg-black text-white py-5 px-4 sm:px-6 lg:px-10 mt-auto border-0">
         <div class="max-w-7xl mx-auto text-center">
             <p class="text-xs sm:text-sm font-medium text-white tracking-wide">
-                &copy; 2026 National Defence Academy, Khadakwasla, Pune, India. All Rights Reserved.
+                &copy; 2026 Ignite Military Academy Dehradun.
             </p>
         </div>
     </footer>
 
     <!-- =========================================================
-         7. JAVASCRIPT: LIVE 24H CLOCK & SILENT ANTI-COPY GUARD
+         7. JAVASCRIPT: CLOCK, SIMULTANEOUS ANIMATION, BACK LOADER & SECURITY
          ========================================================= -->
     <script>
         (function () {
             "use strict";
 
-            // 1. Live 24-Hour Date & Time Updater (Strict 24-Hour Format, Zero AM/PM)
+            // 1. Live 24-Hour Date & Time Updater
             function updateDateTime24H() {
                 try {
                     const now = new Date();
@@ -290,7 +369,93 @@
             updateDateTime24H();
             setInterval(updateDateTime24H, 1000);
 
-            // 2. Silent Anti-Copy, Anti-Right-Click & Anti-Save Guards (No popup/toast messages)
+            // 2. Simultaneous Typing + 5s Hold + Right Slide Out + Loop
+            const titleEl = document.getElementById("animated-title");
+            const taglineEl = document.getElementById("animated-tagline");
+            const titleText = "Ignite Military Academy";
+            const taglineText = "हर कदम देश के नाम";
+
+            function runSimultaneousAnimation() {
+                // Reset position cleanly without transition
+                titleEl.classList.add("no-transition");
+                taglineEl.classList.add("no-transition");
+                titleEl.classList.remove("slide-out-right");
+                taglineEl.classList.remove("slide-out-right");
+                titleEl.textContent = "";
+                taglineEl.textContent = "";
+
+                void titleEl.offsetWidth;
+
+                titleEl.classList.remove("no-transition");
+                taglineEl.classList.remove("no-transition");
+
+                const maxLen = Math.max(titleText.length, taglineText.length);
+                let step = 0;
+
+                // Type both lines together one character at a time
+                const typeTimer = setInterval(() => {
+                    if (step < titleText.length) {
+                        titleEl.textContent = titleText.slice(0, step + 1);
+                    }
+                    if (step < taglineText.length) {
+                        taglineEl.textContent = taglineText.slice(0, step + 1);
+                    }
+                    step++;
+
+                    if (step >= maxLen) {
+                        clearInterval(typeTimer);
+
+                        // Wait 5 seconds after typing completes, then slide both to the right side together
+                        setTimeout(() => {
+                            titleEl.classList.add("slide-out-right");
+                            taglineEl.classList.add("slide-out-right");
+
+                            // After slide-out finishes (900ms), repeat loop
+                            setTimeout(() => {
+                                runSimultaneousAnimation();
+                            }, 900);
+                        }, 5000);
+                    }
+                }, 80);
+            }
+
+            runSimultaneousAnimation();
+
+            // 3. Back Button: 10-Minute Spinner ("Please wait...") -> 2-Second Red Error Box
+            const backBtn = document.getElementById("back-btn");
+            const loadingOverlay = document.getElementById("loading-overlay");
+            const errorBox = document.getElementById("error-box");
+            let isBackProcessing = false;
+
+            if (backBtn) {
+                backBtn.addEventListener("click", function (e) {
+                    e.preventDefault();
+                    if (isBackProcessing) return;
+                    isBackProcessing = true;
+
+                    loadingOverlay.classList.remove("hidden");
+                    loadingOverlay.classList.add("flex");
+
+                    // 10 minutes = 600,000 ms
+                    const tenMinutesMs = 10 * 60 * 1000;
+
+                    setTimeout(() => {
+                        loadingOverlay.classList.add("hidden");
+                        loadingOverlay.classList.remove("flex");
+
+                        errorBox.classList.remove("hidden");
+                        errorBox.classList.add("flex");
+
+                        setTimeout(() => {
+                            errorBox.classList.add("hidden");
+                            errorBox.classList.remove("flex");
+                            isBackProcessing = false;
+                        }, 2000);
+                    }, tenMinutesMs);
+                });
+            }
+
+            // 4. Silent Anti-Copy, Anti-Right-Click & Anti-Save Guards
             document.addEventListener("contextmenu", function (e) {
                 e.preventDefault();
                 return false;
