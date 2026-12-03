@@ -130,26 +130,26 @@
     <!-- =========================================================
          2. MAIN HEADER (BLOOD RED): LEFT NDA IMAGE + TITLE + RIGHT ASHOKA IMAGE
          ========================================================= -->
-    <header class="nda-main-header py-3 sm:py-4 px-3 sm:px-6 lg:px-10 shadow-md">
-        <div class="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-5">
-            <!-- Left Group: NDA Crest Image + Title -->
+    <header class="nda-main-header py-3.5 sm:py-5 px-3 sm:px-6 lg:px-10 shadow-md">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-2.5 sm:gap-5">
+            <!-- Left Group: Clean Transparent PNG Insignia (No Border/Shape/Box) + Title -->
             <div class="flex items-center gap-2.5 sm:gap-4 min-w-0">
-                <div class="protected-img-box w-[48px] h-[48px] sm:w-[68px] sm:h-[68px] rounded-lg overflow-hidden bg-black/20 border border-gray-400/40 p-0.5">
+                <div class="protected-img-box w-[48px] h-[48px] sm:w-[68px] sm:h-[68px]">
                     <div class="protected-img-overlay"></div>
                     <img
-                        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlK0bG3HkN_PPLOXr_UawFOmmH-WdrerkSuLV1ngzCEQ&s=10"
-                        alt="National Defence Academy Crest"
+                        src="https://upload.wikimedia.org/wikipedia/commons/8/81/Indian_Army_Insignia.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original"
+                        alt="Indian Army Insignia"
                         draggable="false"
-                        class="w-full h-full object-contain rounded drop-shadow-[0_2px_4px_rgba(0,0,0,0.65)]"
+                        class="w-full h-full object-contain drop-shadow-[0_2px_4px_rgba(0,0,0,0.65)]"
                     />
                 </div>
 
-                <!-- Academy Name & Location -->
-                <div class="flex flex-col justify-center min-w-0">
-                    <h1 class="nda-title-font text-lg sm:text-4xl md:text-[42px] font-semibold text-white leading-tight truncate drop-shadow-[0_2px_3px_rgba(0,0,0,0.75)]">
+                <!-- Academy Name & Location (Generous line-height & bottom padding so 'y' never clips) -->
+                <div class="flex flex-col justify-center min-w-0 py-0.5 overflow-visible">
+                    <h1 class="nda-title-font text-lg sm:text-4xl md:text-[42px] font-semibold text-white leading-[1.35] pb-1 truncate drop-shadow-[0_2px_3px_rgba(0,0,0,0.75)]">
                         National Defence Academy
                     </h1>
-                    <p class="nda-title-font text-xs sm:text-lg md:text-xl font-medium text-gray-200 tracking-wide mt-0.5 truncate drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]">
+                    <p class="nda-title-font text-xs sm:text-lg md:text-xl font-medium text-gray-200 tracking-wide leading-[1.3] -mt-0.5 truncate drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]">
                         Khadakwasla, Pune, India
                     </p>
                 </div>
@@ -210,7 +210,7 @@
                 <tbody class="divide-y divide-[#CBD5E0] text-xs sm:text-sm text-gray-800">
                     <tr class="hover:bg-gray-100/80 transition-colors">
                         <th scope="row" class="w-1/3 sm:w-1/4 py-3.5 px-4 sm:px-6 bg-[#2D3748] font-bold text-white border-r border-[#4A5568] align-top">
-                            Service Number
+                            Personal Service Number
                         </th>
                         <td class="py-3.5 px-4 sm:px-6 font-bold text-[#8B0000] bg-gray-50">
                             IC-85497X
@@ -234,23 +234,7 @@
                     </tr>
                     <tr class="hover:bg-gray-100/80 transition-colors">
                         <th scope="row" class="w-1/3 sm:w-1/4 py-3.5 px-4 sm:px-6 bg-[#2D3748] font-bold text-white border-r border-[#4A5568] align-top">
-                            Service Prefix (IC)
-                        </th>
-                        <td class="py-3.5 px-4 sm:px-6 leading-relaxed text-gray-800">
-                            Stands for Indian Commission, indicating a Permanent Commission officer in the Indian Army.
-                        </td>
-                    </tr>
-                    <tr class="hover:bg-gray-100/80 transition-colors">
-                        <th scope="row" class="w-1/3 sm:w-1/4 py-3.5 px-4 sm:px-6 bg-[#2D3748] font-bold text-white border-r border-[#4A5568] align-top">
-                            Arm/Service (INF)
-                        </th>
-                        <td class="py-3.5 px-4 sm:px-6 leading-relaxed text-gray-800 bg-gray-50">
-                            Indicates the Infantry, the primary combat arm responsible for ground combat operations.
-                        </td>
-                    </tr>
-                    <tr class="hover:bg-gray-100/80 transition-colors">
-                        <th scope="row" class="w-1/3 sm:w-1/4 py-3.5 px-4 sm:px-6 bg-[#2D3748] font-bold text-white border-r border-[#4A5568] align-top">
-                            Details
+                            Summary
                         </th>
                         <td class="py-3.5 px-4 sm:px-6 leading-relaxed text-gray-800">
                             IC-85497X is the Indian Army personal service number assigned to an officer named Keshav Kumar from the Infantry (abbreviated as INF).
@@ -266,24 +250,9 @@
                 IC-85497X
             </p>
 
-            <p class="text-sm sm:text-base text-gray-800 leading-relaxed mb-4 font-medium">
+            <p class="text-sm sm:text-base text-gray-800 leading-relaxed font-medium">
                 IC-85497X is the Indian Army personal service number assigned to an officer named <strong class="text-gray-950">Keshav Kumar</strong> from the Infantry (abbreviated as <strong class="text-gray-950">INF</strong>).
             </p>
-
-            <ul class="space-y-2.5 text-sm sm:text-base text-gray-700 bg-[#EDF2F7] rounded-lg p-4 sm:p-5 border border-[#CBD5E0]">
-                <li class="flex items-start gap-3">
-                    <span class="mt-2 w-2 h-2 rounded-full bg-[#8B0000] flex-shrink-0"></span>
-                    <div>
-                        <strong class="text-gray-900">Service Prefix (IC).</strong> Stands for Indian Commission, indicating a Permanent Commission officer in the Indian Army.
-                    </div>
-                </li>
-                <li class="flex items-start gap-3">
-                    <span class="mt-2 w-2 h-2 rounded-full bg-[#8B0000] flex-shrink-0"></span>
-                    <div>
-                        <strong class="text-gray-900">Arm/Service (INF).</strong> Indicates the Infantry, the primary combat arm responsible for ground combat operations.
-                    </div>
-                </li>
-            </ul>
         </section>
 
     </main>
