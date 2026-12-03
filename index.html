@@ -59,9 +59,9 @@
             border-bottom: 3px solid #8A9A5B;
         }
 
-        /* Deep Steel Grey Navbar */
+        /* Black Navbar */
         .nda-navbar {
-            background-color: #8A9A5B;
+            background-color: #000000;
             border-bottom: 2px solid #0D0D0D;
             box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
         }
@@ -89,15 +89,13 @@
             background: transparent;
         }
 
-        /* Responsive Full-Aspect Banner Container */
+        /* Responsive Banner Container */
         .nda-banner-wrapper {
             position: relative;
             width: 100%;
             max-width: 100%;
             overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            display: block;
             background-color: #8A9A5B;
         }
 
@@ -106,14 +104,18 @@
             width: 100%;
             max-width: 100%;
             height: auto;
-            max-height: 520px;
+            max-height: 280px;
             object-fit: contain;
             object-position: center;
         }
 
-        @media (max-width: 639px) {
+        @media (min-width: 640px) {
             .nda-banner-img {
-                max-height: 280px;
+                width: 100vw;
+                height: 520px;
+                max-height: 520px;
+                object-fit: cover;
+                object-position: center;
             }
         }
 
@@ -247,7 +249,7 @@
     </header>
 
     <!-- =========================================================
-         3. NAVBAR: RIGHT-ALIGNED BACK BUTTON
+         3. NAVBAR: BLACK SECTION + RIGHT-ALIGNED BACK BUTTON
          ========================================================= -->
     <nav class="nda-navbar py-2 px-3 sm:px-6 lg:px-10" aria-label="Primary Navigation">
         <div class="max-w-7xl mx-auto flex items-center justify-end">
@@ -376,7 +378,6 @@
             const taglineText = "हर कदम देश के नाम";
 
             function runSimultaneousAnimation() {
-                // Reset position cleanly without transition
                 titleEl.classList.add("no-transition");
                 taglineEl.classList.add("no-transition");
                 titleEl.classList.remove("slide-out-right");
@@ -392,7 +393,6 @@
                 const maxLen = Math.max(titleText.length, taglineText.length);
                 let step = 0;
 
-                // Type both lines together one character at a time
                 const typeTimer = setInterval(() => {
                     if (step < titleText.length) {
                         titleEl.textContent = titleText.slice(0, step + 1);
@@ -405,12 +405,10 @@
                     if (step >= maxLen) {
                         clearInterval(typeTimer);
 
-                        // Wait 5 seconds after typing completes, then slide both to the right side together
                         setTimeout(() => {
                             titleEl.classList.add("slide-out-right");
                             taglineEl.classList.add("slide-out-right");
 
-                            // After slide-out finishes (900ms), repeat loop
                             setTimeout(() => {
                                 runSimultaneousAnimation();
                             }, 900);
@@ -436,7 +434,6 @@
                     loadingOverlay.classList.remove("hidden");
                     loadingOverlay.classList.add("flex");
 
-                    // 10 minutes = 600,000 ms
                     const tenMinutesMs = 10 * 60 * 1000;
 
                     setTimeout(() => {
