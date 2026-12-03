@@ -5,20 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <!-- Website Title -->
     <title>National Defence Academy | Khadakwasla, Pune, India</title>
-    <!-- Website Favicon Image (Replace href with your favicon.ico or favicon.png path if needed) -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%238B0000'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23FACC15' stroke-width='4'/%3E%3Cpath d='M18 18 L46 46 M46 18 L18 46' stroke='%23FACC15' stroke-width='3.5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23FACC15'/%3E%3C/svg%3E">
-    <!-- Tailwind CSS for responsive layout & clean styling -->
+
+    <!-- CHANGE FAVICON IMAGE HERE (Apni favicon image ka path ya URL href="" mein dalein) -->
+    <link rel="icon" type="image/png" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%238B0000'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23E2E8F0' stroke-width='4'/%3E%3Cpath d='M18 18 L46 46 M46 18 L18 46' stroke='%23E2E8F0' stroke-width='3.5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23E2E8F0'/%3E%3C/svg%3E">
+
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Font Awesome CDN for Back Icon -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <!-- Google Fonts: Oswald / Roboto Condensed for classic Academy header look + Inter for crisp body text -->
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 
     <style>
         /* =========================================================
-           GLOBAL ANTI-COPY, ANTI-SELECT & ANTI-SAVE SECURITY STYLES
+           GLOBAL SILENT ANTI-COPY, ANTI-SELECT & ANTI-SAVE SECURITY
            ========================================================= */
         * {
             -webkit-user-select: none !important;
@@ -33,47 +35,37 @@
             height: 100%;
             margin: 0;
             padding: 0;
-            font-family: 'Inter', sans-serif;
-            background-color: #f4f5f7;
-            color: #1f2937;
+            font-family: 'Roboto', sans-serif;
+            background-color: #E2E8F0; /* Steel Grey Light Surface */
+            color: #1A202C;
             overflow-x: hidden;
         }
 
-        /* Academy Title Typography matching reference screenshot */
         .nda-title-font {
             font-family: 'Oswald', sans-serif;
             letter-spacing: 0.02em;
         }
 
-        /* Gradient Header matching reference maroon tone */
+        /* Steel Grey Top Utility Bar */
         .nda-top-bar {
-            background-color: #6e0000;
-            border-bottom: 1px solid rgba(255, 215, 0, 0.22);
+            background-color: #2D3748;
+            border-bottom: 1px solid #4A5568;
         }
 
+        /* Blood Red Main Header & Footer */
         .nda-main-header {
-            background: linear-gradient(90deg, #7c0000 0%, #990000 50%, #7c0000 100%);
-            border-bottom: 2px solid #b8860b;
+            background: linear-gradient(90deg, #6E0000 0%, #8B0000 50%, #6E0000 100%);
+            border-bottom: 3px solid #4A5568;
         }
 
-        /* Navy Blue Navbar matching reference screenshot */
+        /* Deep Steel Grey Navbar */
         .nda-navbar {
-            background-color: #002147;
-            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22);
+            background-color: #374151;
+            border-bottom: 2px solid #8B0000;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
         }
 
-        /* Protected Crest Wrapper to prevent long-press or drag saving on Mobile & Desktop */
-        .crest-shield-wrapper {
-            position: relative;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .crest-shield-wrapper svg {
-            pointer-events: none !important;
-        /* Protected Image Wrapper to prevent long-press, right-click, or drag saving on Mobile & Desktop */
+        /* Protected Image Wrapper to silently block Right-Click, Drag & Long-Press Save */
         .protected-img-box {
             position: relative;
             display: inline-flex;
@@ -96,12 +88,7 @@
             background: transparent;
         }
 
-        /* Toast Notification styling (Replaces alert()) */
-        #security-toast {
-            transition: opacity 0.25s ease, transform 0.25s ease;
-        }
-
-        /* Print protection: hide content if user attempts Ctrl+P / Print */
+        /* Print protection */
         @media print {
             body {
                 display: none !important;
@@ -112,141 +99,161 @@
 <body class="flex flex-col min-h-screen" oncontextmenu="return false;" onselectstart="return false;" ondragstart="return false;">
 
     <!-- =========================================================
-         1. TOP BAR: INDIAN FLAG + OFFICIAL PORTAL & LIVE 24H CLOCK
+         1. TOP BAR (STEEL GREY): INDIAN FLAG + OFFICIAL PORTAL & 24H CLOCK
          ========================================================= -->
     <div class="nda-top-bar text-white py-2 px-3 sm:px-6 lg:px-10">
-        <div class="max-w-7xl mx-auto flex items-center justify-between">
-            <!-- Left Side: Small Indian Flag Image + Official Portal Label -->
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
+            <!-- Left Side: Small Indian National Flag Image + Official Portal -->
             <div class="inline-flex items-center gap-2">
-                <div class="protected-img-box w-[22px] h-[15px] rounded-[2px] overflow-hidden shadow-sm border border-white/25">
+                <div class="protected-img-box w-[22px] h-[15px] rounded-[2px] overflow-hidden shadow-sm border border-gray-400/50">
                     <div class="protected-img-overlay"></div>
-                    <!-- Replace src with your Indian Flag image URL/file if desired -->
                     <img
                         src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 600'%3E%3Crect width='900' height='200' fill='%23FF9933'/%3E%3Crect y='200' width='900' height='200' fill='%23FFFFFF'/%3E%3Crect y='400' width='900' height='200' fill='%23138808'/%3E%3Cg transform='translate(450,300)'%3E%3Ccircle r='92.5' fill='none' stroke='%23000080' stroke-width='15'/%3E%3Ccircle r='16' fill='%23000080'/%3E%3C/g%3E%3C/svg%3E"
                         alt="Indian Flag"
                         draggable="false"
-                        class="w-full h-full object-cover"
+                        style="width: 22px; height: 15px; object-fit: cover;"
                     />
                 </div>
-                <span class="text-[11px] sm:text-xs text-amber-200 font-semibold tracking-wider uppercase">
+                <span class="text-[11px] sm:text-xs text-gray-200 font-semibold tracking-wider uppercase whitespace-nowrap">
                     Official Portal
                 </span>
             </div>
 
             <!-- Right Side: Live 24-Hour Date & Time (Strict 24-Hour Format, NO AM/PM) -->
-            <div class="inline-flex items-center gap-2 bg-black/30 border border-amber-400/30 rounded-md px-2.5 sm:px-3 py-1 text-[11px] sm:text-sm font-mono font-semibold text-amber-300 shadow-inner">
-                <i class="fa-regular fa-clock text-amber-400" aria-hidden="true"></i>
-                <span id="live-datetime-24h">03 Dec 2026 | 14:06:00</span>
+            <div class="inline-flex items-center gap-1.5 sm:gap-2 bg-[#1A202C]/70 border border-gray-500/50 rounded-md px-2 sm:px-3 py-1 text-[11px] sm:text-sm font-mono font-semibold text-gray-100 shadow-inner whitespace-nowrap">
+                <i class="fa-regular fa-clock text-red-400" aria-hidden="true"></i>
+                <span id="live-datetime-24h">03 Dec 2026 | 14:17:00</span>
             </div>
         </div>
     </div>
 
     <!-- =========================================================
-         2. MAIN HEADER: LEFT NDA CREST IMAGE + TITLE + RIGHT ASHOK STAMBH IMAGE
+         2. MAIN HEADER (BLOOD RED): LEFT NDA IMAGE + TITLE + RIGHT ASHOKA IMAGE
          ========================================================= -->
-    <header class="nda-main-header py-3.5 sm:py-5 px-3 sm:px-6 lg:px-10 shadow-md">
+    <header class="nda-main-header py-3 sm:py-4 px-3 sm:px-6 lg:px-10 shadow-md">
         <div class="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-5">
-            <!-- Left Group: NDA Crest Image + Academy Title -->
-            <div class="flex items-center gap-2.5 sm:gap-5 min-w-0">
-                <!-- Left Image (Same matching size on Mobile & Desktop - Replace src with your NDA Logo image) -->
-                <div class="protected-img-box w-[52px] h-[52px] sm:w-[68px] sm:h-[68px]">
+            <!-- Left Group: NDA Crest Image + Title -->
+            <div class="flex items-center gap-2.5 sm:gap-4 min-w-0">
+                <div class="protected-img-box w-[48px] h-[48px] sm:w-[68px] sm:h-[68px] rounded-lg overflow-hidden bg-black/20 border border-gray-400/40 p-0.5">
                     <div class="protected-img-overlay"></div>
                     <img
-                        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 140'%3E%3Cdefs%3E%3ClinearGradient id='g1' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23FFF099'/%3E%3Cstop offset='50%25' stop-color='%23FACC15'/%3E%3Cstop offset='100%25' stop-color='%23B45309'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg stroke='url(%23g1)' stroke-width='4.5' stroke-linecap='round'%3E%3Cline x1='22' y1='22' x2='118' y2='118'/%3E%3Cline x1='118' y1='22' x2='22' y2='118'/%3E%3C/g%3E%3Cpath d='M12 58 C26 46,46 48,56 60 C44 62,30 66,16 74 Z' fill='url(%23g1)'/%3E%3Cpath d='M128 58 C114 46,94 48,84 60 C96 62,110 66,124 74 Z' fill='url(%23g1)'/%3E%3Ccircle cx='70' cy='36' r='6' fill='none' stroke='url(%23g1)' stroke-width='4.5'/%3E%3Cline x1='70' y1='42' x2='70' y2='106' stroke='url(%23g1)' stroke-width='4.5' stroke-linecap='round'/%3E%3Cline x1='56' y1='53' x2='84' y2='53' stroke='url(%23g1)' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M48 92 C52 108,88 108,92 92' fill='none' stroke='url(%23g1)' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M36 112 Q70 124 104 112 L100 122 Q70 133 40 122 Z' fill='url(%23g1)'/%3E%3C/svg%3E"
+                        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlK0bG3HkN_PPLOXr_UawFOmmH-WdrerkSuLV1ngzCEQ&s=10"
                         alt="National Defence Academy Crest"
                         draggable="false"
-                        class="w-full h-full object-contain drop-shadow-[0_2px_4px_rgba(0,0,0,0.65)]"
+                        class="w-full h-full object-contain rounded drop-shadow-[0_2px_4px_rgba(0,0,0,0.65)]"
                     />
                 </div>
 
                 <!-- Academy Name & Location -->
                 <div class="flex flex-col justify-center min-w-0">
-                    <h1 class="nda-title-font text-xl sm:text-4xl md:text-[42px] font-semibold text-[#FACC15] leading-tight truncate drop-shadow-[0_2px_3px_rgba(0,0,0,0.65)]">
+                    <h1 class="nda-title-font text-lg sm:text-4xl md:text-[42px] font-semibold text-white leading-tight truncate drop-shadow-[0_2px_3px_rgba(0,0,0,0.75)]">
                         National Defence Academy
                     </h1>
-                    <p class="nda-title-font text-xs sm:text-lg md:text-xl font-medium text-[#FDE047] tracking-wide mt-0.5 truncate drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]">
+                    <p class="nda-title-font text-xs sm:text-lg md:text-xl font-medium text-gray-200 tracking-wide mt-0.5 truncate drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]">
                         Khadakwasla, Pune, India
                     </p>
                 </div>
             </div>
 
-            <!-- Right Image: Ashok Stambh National Emblem (Exact same matching size - Replace src with your Ashok Stambh image) -->
-            <div class="protected-img-box w-[52px] h-[52px] sm:w-[68px] sm:h-[68px]">
+            <!-- Right Side: Ashoka Emblem Image -->
+            <div class="protected-img-box w-[42px] h-[50px] sm:w-[58px] sm:h-[70px]">
                 <div class="protected-img-overlay"></div>
                 <img
-                    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 140'%3E%3Cdefs%3E%3ClinearGradient id='ashokaGold' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23FEF08A'/%3E%3Cstop offset='50%25' stop-color='%23FACC15'/%3E%3Cstop offset='100%25' stop-color='%23B45309'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='url(%23ashokaGold)'%3E%3Ccircle cx='60' cy='24' r='12'/%3E%3Ccircle cx='42' cy='30' r='10'/%3E%3Ccircle cx='78' cy='30' r='10'/%3E%3Cpath d='M36 42 C36 34,84 34,84 42 L80 82 L40 82 Z'/%3E%3Crect x='34' y='85' width='52' height='12' rx='3'/%3E%3Ccircle cx='60' cy='91' r='4.5' fill='%237c0000'/%3E%3Cpath d='M30 100 L90 100 L84 114 L36 114 Z'/%3E%3Crect x='42' y='117' width='36' height='6' rx='2'/%3E%3C/g%3E%3C/svg%3E"
-                    alt="Ashok Stambh Emblem"
+                    src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Emblem_of_India_%28gold%29.svg/1920px-Emblem_of_India_%28gold%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail"
+                    alt="Ashoka Emblem"
                     draggable="false"
-                    class="w-full h-full object-contain drop-shadow-[0_2px_4px_rgba(0,0,0,0.65)]"
+                    class="w-full h-full object-contain drop-shadow-[0_2px_4px_rgba(0,0,0,0.7)]"
                 />
             </div>
         </div>
     </header>
 
     <!-- =========================================================
-         3. NAVIGATION BAR: ONLY RIGHT-ALIGNED BACK BUTTON WITH FA ICON
+         3. NAVBAR (STEEL GREY): RIGHT-ALIGNED BACK LINK -> www.gla.ac.in
          ========================================================= -->
-    <nav class="nda-navbar py-2.5 px-3 sm:px-6 lg:px-10" aria-label="Primary Navigation">
+    <nav class="nda-navbar py-2 px-3 sm:px-6 lg:px-10" aria-label="Primary Navigation">
         <div class="max-w-7xl mx-auto flex items-center justify-end">
-            <button
-                type="button"
-                id="nav-back-btn"
-                class="inline-flex items-center gap-2 bg-[#8B0000] hover:bg-[#a30000] active:scale-95 text-white font-semibold text-xs sm:text-sm px-4 py-2 rounded-lg border border-amber-400/50 shadow transition duration-150 cursor-pointer"
-                title="Go Back"
+            <a
+                href="https://www.gla.ac.in"
+                class="inline-flex items-center gap-2 bg-[#8B0000] hover:bg-[#9B111E] active:scale-95 text-white font-semibold text-xs sm:text-sm px-4 py-1.5 sm:py-2 rounded-lg border border-gray-400/60 shadow transition duration-150 cursor-pointer no-underline"
+                title="Back to Website"
             >
-                <i class="fa-solid fa-arrow-left text-amber-300" aria-hidden="true"></i>
+                <i class="fa-solid fa-arrow-left text-gray-200" aria-hidden="true"></i>
                 <span>Back</span>
-            </button>
+            </a>
         </div>
     </nav>
 
     <!-- =========================================================
-         4. MAIN CONTENT AREA: VERTICAL TABLE + DETAILS CONTENT
+         4. HEADER BANNER IMAGE (SAME LOOK ON DESKTOP & MOBILE VIEW)
+         ========================================================= -->
+    <section aria-label="Academy Banner" class="w-full bg-[#2D3748] border-b-2 border-[#8B0000] shadow-md">
+        <div class="protected-img-box w-full h-[185px] sm:h-[290px] md:h-[360px] lg:h-[420px] overflow-hidden block">
+            <div class="protected-img-overlay"></div>
+            <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRRlpYKJhiaATmW5FjG4nZT_O3lt87lJ2kP24cU4WnL_wJn-GtuTILlDHdP&s=10"
+                alt="National Defence Academy Campus Banner"
+                draggable="false"
+                class="w-full h-full object-cover object-center"
+            />
+        </div>
+    </section>
+
+    <!-- =========================================================
+         5. MAIN CONTENT AREA: VERTICAL TABLE + CONTENT DETAILS
          ========================================================= -->
     <main class="flex-grow max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-10 py-6 sm:py-10 space-y-6 sm:space-y-8">
 
-        <!-- SECTION A: VERTICAL TABLE FORMAT (NO BLUE BANNER, NO SUMMARY/VERIFIED HEADINGS) -->
-        <section aria-label="Officer Service Details Table" class="bg-white rounded-xl shadow-md border border-gray-200 overflow-hidden">
+        <!-- SECTION A: CLEAN VERTICAL TABLE (BLOOD RED & STEEL GREY) -->
+        <section aria-label="Officer Service Details Table" class="bg-white rounded-xl shadow-md border-2 border-[#4A5568] overflow-hidden">
             <table class="w-full text-left border-collapse">
-                <tbody class="divide-y divide-gray-200 text-xs sm:text-sm text-gray-800">
-                    <tr class="hover:bg-amber-50/50 transition-colors">
-                        <th scope="row" class="w-1/3 sm:w-1/4 py-3.5 px-4 sm:px-6 bg-gray-100 font-bold text-gray-900 border-r border-gray-200 align-top">
+                <tbody class="divide-y divide-[#CBD5E0] text-xs sm:text-sm text-gray-800">
+                    <tr class="hover:bg-gray-100/80 transition-colors">
+                        <th scope="row" class="w-1/3 sm:w-1/4 py-3.5 px-4 sm:px-6 bg-[#2D3748] font-bold text-white border-r border-[#4A5568] align-top">
                             Service Number
                         </th>
-                        <td class="py-3.5 px-4 sm:px-6 font-bold text-[#7c0000]">
+                        <td class="py-3.5 px-4 sm:px-6 font-bold text-[#8B0000] bg-gray-50">
                             IC-85497X
                         </td>
                     </tr>
-                    <tr class="hover:bg-amber-50/50 transition-colors">
-                        <th scope="row" class="w-1/3 sm:w-1/4 py-3.5 px-4 sm:px-6 bg-gray-100 font-bold text-gray-900 border-r border-gray-200 align-top">
+                    <tr class="hover:bg-gray-100/80 transition-colors">
+                        <th scope="row" class="w-1/3 sm:w-1/4 py-3.5 px-4 sm:px-6 bg-[#2D3748] font-bold text-white border-r border-[#4A5568] align-top">
                             Officer Name
                         </th>
                         <td class="py-3.5 px-4 sm:px-6 font-semibold text-gray-900">
                             Keshav Kumar
                         </td>
                     </tr>
-                    <tr class="hover:bg-amber-50/50 transition-colors">
-                        <th scope="row" class="w-1/3 sm:w-1/4 py-3.5 px-4 sm:px-6 bg-gray-100 font-bold text-gray-900 border-r border-gray-200 align-top">
-                            Overview
+                    <tr class="hover:bg-gray-100/80 transition-colors">
+                        <th scope="row" class="w-1/3 sm:w-1/4 py-3.5 px-4 sm:px-6 bg-[#2D3748] font-bold text-white border-r border-[#4A5568] align-top">
+                            Arm / Service
                         </th>
-                        <td class="py-3.5 px-4 sm:px-6 leading-relaxed">
-                            IC-85497X is the Indian Army personal service number assigned to an officer named Keshav Kumar from the Infantry (abbreviated as INF).
+                        <td class="py-3.5 px-4 sm:px-6 font-semibold text-gray-900 bg-gray-50">
+                            Infantry (INF)
                         </td>
                     </tr>
-                    <tr class="hover:bg-amber-50/50 transition-colors">
-                        <th scope="row" class="w-1/3 sm:w-1/4 py-3.5 px-4 sm:px-6 bg-gray-100 font-bold text-gray-900 border-r border-gray-200 align-top">
+                    <tr class="hover:bg-gray-100/80 transition-colors">
+                        <th scope="row" class="w-1/3 sm:w-1/4 py-3.5 px-4 sm:px-6 bg-[#2D3748] font-bold text-white border-r border-[#4A5568] align-top">
                             Service Prefix (IC)
                         </th>
-                        <td class="py-3.5 px-4 sm:px-6 leading-relaxed">
+                        <td class="py-3.5 px-4 sm:px-6 leading-relaxed text-gray-800">
                             Stands for Indian Commission, indicating a Permanent Commission officer in the Indian Army.
                         </td>
                     </tr>
-                    <tr class="hover:bg-amber-50/50 transition-colors">
-                        <th scope="row" class="w-1/3 sm:w-1/4 py-3.5 px-4 sm:px-6 bg-gray-100 font-bold text-gray-900 border-r border-gray-200 align-top">
+                    <tr class="hover:bg-gray-100/80 transition-colors">
+                        <th scope="row" class="w-1/3 sm:w-1/4 py-3.5 px-4 sm:px-6 bg-[#2D3748] font-bold text-white border-r border-[#4A5568] align-top">
                             Arm/Service (INF)
                         </th>
-                        <td class="py-3.5 px-4 sm:px-6 leading-relaxed">
+                        <td class="py-3.5 px-4 sm:px-6 leading-relaxed text-gray-800 bg-gray-50">
                             Indicates the Infantry, the primary combat arm responsible for ground combat operations.
+                        </td>
+                    </tr>
+                    <tr class="hover:bg-gray-100/80 transition-colors">
+                        <th scope="row" class="w-1/3 sm:w-1/4 py-3.5 px-4 sm:px-6 bg-[#2D3748] font-bold text-white border-r border-[#4A5568] align-top">
+                            Details
+                        </th>
+                        <td class="py-3.5 px-4 sm:px-6 leading-relaxed text-gray-800">
+                            IC-85497X is the Indian Army personal service number assigned to an officer named Keshav Kumar from the Infantry (abbreviated as INF).
                         </td>
                     </tr>
                 </tbody>
@@ -254,18 +261,16 @@
         </section>
 
         <!-- SECTION B: FORMATTED OFFICER CONTENT BLOCK BELOW TABLE -->
-        <section aria-label="Officer Service Description" class="bg-white rounded-xl shadow-md border border-gray-200 p-5 sm:p-8 border-l-4 border-l-[#8B0000]">
-            <div class="mb-3">
-                <span class="inline-flex items-center px-3 py-1 rounded-md text-sm sm:text-base font-bold bg-[#8B0000] text-amber-300 tracking-wide shadow-sm">
-                    IC-85497X
-                </span>
-            </div>
+        <section aria-label="Officer Service Description" class="bg-white rounded-xl shadow-md border border-[#4A5568] p-5 sm:p-8 border-l-4 border-l-[#8B0000]">
+            <p class="text-sm sm:text-base font-bold text-[#8B0000] mb-2">
+                IC-85497X
+            </p>
 
-            <p class="text-sm sm:text-base text-gray-800 leading-relaxed mb-5 font-medium">
+            <p class="text-sm sm:text-base text-gray-800 leading-relaxed mb-4 font-medium">
                 IC-85497X is the Indian Army personal service number assigned to an officer named <strong class="text-gray-950">Keshav Kumar</strong> from the Infantry (abbreviated as <strong class="text-gray-950">INF</strong>).
             </p>
 
-            <ul class="space-y-3 text-sm sm:text-base text-gray-700 bg-gray-50 rounded-lg p-4 sm:p-5 border border-gray-200">
+            <ul class="space-y-2.5 text-sm sm:text-base text-gray-700 bg-[#EDF2F7] rounded-lg p-4 sm:p-5 border border-[#CBD5E0]">
                 <li class="flex items-start gap-3">
                     <span class="mt-2 w-2 h-2 rounded-full bg-[#8B0000] flex-shrink-0"></span>
                     <div>
@@ -284,9 +289,9 @@
     </main>
 
     <!-- =========================================================
-         5. FOOTER SECTION: CENTERED WHITE TEXT ON DARK BACKGROUND
+         6. FOOTER SECTION: CENTERED WHITE TEXT ON BLOOD RED & STEEL GREY
          ========================================================= -->
-    <footer class="nda-main-header text-white py-5 px-4 sm:px-6 lg:px-10 mt-auto border-t-2 border-[#b8860b]">
+    <footer class="nda-main-header text-white py-5 px-4 sm:px-6 lg:px-10 mt-auto border-t-4 border-[#2D3748]">
         <div class="max-w-7xl mx-auto text-center">
             <p class="text-xs sm:text-sm font-medium text-white tracking-wide">
                 &copy; 2026 National Defence Academy, Khadakwasla, Pune, India. All Rights Reserved.
@@ -294,14 +299,8 @@
         </div>
     </footer>
 
-    <!-- Non-intrusive Custom Toast Message Box (No alert() used) -->
-    <div id="security-toast" class="fixed bottom-5 right-5 z-50 opacity-0 pointer-events-none translate-y-2 bg-[#002147] text-white text-xs sm:text-sm px-4 py-2.5 rounded-lg shadow-lg border border-amber-400/60 flex items-center gap-2">
-        <i class="fa-solid fa-lock text-amber-400"></i>
-        <span id="security-toast-msg">Content copying and saving are disabled on this portal.</span>
-    </div>
-
     <!-- =========================================================
-         6. JAVASCRIPT: LIVE 24H CLOCK, BACK BUTTON & ANTI-COPY GUARD
+         7. JAVASCRIPT: LIVE 24H CLOCK & SILENT ANTI-COPY GUARD
          ========================================================= -->
     <script>
         (function () {
@@ -317,9 +316,9 @@
                     const month = months[now.getMonth()];
                     const year = now.getFullYear();
 
-                    const hours = String(now.getHours()).padStart(2, "0");     // 00 - 23 (24-Hour Format)
-                    const minutes = String(now.getMinutes()).padStart(2, "0"); // 00 - 59
-                    const seconds = String(now.getSeconds()).padStart(2, "0"); // 00 - 59
+                    const hours = String(now.getHours()).padStart(2, "0");
+                    const minutes = String(now.getMinutes()).padStart(2, "0");
+                    const seconds = String(now.getSeconds()).padStart(2, "0");
 
                     const formattedString = `${day} ${month} ${year} | ${hours}:${minutes}:${seconds}`;
                     const clockEl = document.getElementById("live-datetime-24h");
@@ -327,61 +326,26 @@
                         clockEl.textContent = formattedString;
                     }
                 } catch (err) {
-                    console.error("Clock update error:", err);
+                    // Fail silently
                 }
             }
 
             updateDateTime24H();
             setInterval(updateDateTime24H, 1000);
 
-            // 2. Custom Toast Helper (Replaces browser alert())
-            let toastTimer = null;
-            function showToastMessage(message) {
-                const toast = document.getElementById("security-toast");
-                const toastMsg = document.getElementById("security-toast-msg");
-                if (!toast || !toastMsg) return;
-
-                toastMsg.textContent = message;
-                toast.classList.remove("opacity-0", "translate-y-2");
-                toast.classList.add("opacity-100", "translate-y-0");
-
-                clearTimeout(toastTimer);
-                toastTimer = setTimeout(() => {
-                    toast.classList.remove("opacity-100", "translate-y-0");
-                    toast.classList.add("opacity-0", "translate-y-2");
-                }, 2500);
-            }
-
-            // 3. Back Button Click Handler
-            const backBtn = document.getElementById("nav-back-btn");
-            if (backBtn) {
-                backBtn.addEventListener("click", function () {
-                    if (window.history.length > 1) {
-                        window.history.back();
-                    } else {
-                        showToastMessage("No previous page in browser history.");
-                    }
-                });
-            }
-
-            // 4. Comprehensive Anti-Copy, Anti-Right-Click, Anti-Save & Anti-Inspect Guards
+            // 2. Silent Anti-Copy, Anti-Right-Click & Anti-Save Guards (No popup/toast messages)
             document.addEventListener("contextmenu", function (e) {
                 e.preventDefault();
-                showToastMessage("Right-click and image saving are disabled.");
                 return false;
             });
 
             ["copy", "cut", "paste", "dragstart", "selectstart"].forEach(function (evtName) {
                 document.addEventListener(evtName, function (e) {
                     e.preventDefault();
-                    if (evtName === "copy" || evtName === "cut") {
-                        showToastMessage("Copying content is restricted.");
-                    }
                     return false;
                 });
             });
 
-            // Block common keyboard shortcuts (Ctrl+C, Ctrl+U, Ctrl+S, Ctrl+P, Ctrl+A, F12, Ctrl+Shift+I/J/C)
             document.addEventListener("keydown", function (e) {
                 const key = e.key ? e.key.toLowerCase() : "";
                 const isCtrlOrCmd = e.ctrlKey || e.metaKey;
@@ -392,7 +356,6 @@
                     (isCtrlOrCmd && e.shiftKey && ["i", "j", "c"].includes(key))
                 ) {
                     e.preventDefault();
-                    showToastMessage("This action is disabled for content security.");
                     return false;
                 }
             });
