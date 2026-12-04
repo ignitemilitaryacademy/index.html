@@ -16,7 +16,7 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Poppins:wght@500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 
     <style>
         /* =========================================================
@@ -32,36 +32,44 @@
             -webkit-user-drag: none !important;
         }
 
+        /* Allow typing & selection inside form inputs and selects */
+        input, select, textarea {
+            -webkit-user-select: text !important;
+            -moz-user-select: text !important;
+            -ms-user-select: text !important;
+            user-select: text !important;
+        }
+
         html, body {
             height: 100%;
             margin: 0;
             padding: 0;
-            font-family: 'Times New Roman', sans-serif;
-            background-color: #ffffff; 
-            color: #8A9A5B;
+            font-family: 'Boldonse', sans-serif;
+            background-color: #ffffff;
+            color: #470000;
             overflow-x: hidden;
         }
 
         .nda-title-font {
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Boldonse', sans-serif;
             letter-spacing: 0.02em;
         }
 
-        /* Steel Grey Top Utility Bar */
+        /* Olive Green Top Utility Bar */
         .nda-top-bar {
             background-color: #8A9A5B;
-            border-bottom: 1px solid #8A9A5B;
+            border-bottom: 8px solid #8A9A5B;
         }
 
         /* Blood Red Main Header */
         .nda-main-header {
-            background: linear-gradient(90deg, #6E0000 0%, #8B0000 50%, #8A9A5B 100%);
-            border-bottom: 3px solid #8A9A5B;
+            background: linear-gradient(90deg, #6E0000 0%, #8B0000 50%, #470000 100%);
+            border-bottom: 1px solid #8A9A5B;
         }
 
         /* Black Navbar */
         .nda-navbar {
-            background-color: #000000;
+            background: linear-gradient(90deg, #FFF3B0 0%, #F7C948 35%, #E0A800 70%, #FFF0A8 100%);
             border-bottom: 2px solid #0D0D0D;
             box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
         }
@@ -125,7 +133,7 @@
         .anim-container {
             overflow: hidden;
             position: relative;
-            min-height: 72px;
+            min-height: 62px;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -152,73 +160,317 @@
             transition: none !important;
         }
 
+        /* =========================================================
+           GREEN TICK POP-IN ANIMATION
+           ========================================================= */
+        @keyframes popScale {
+            0% {
+                transform: scale(0.2);
+                opacity: 0;
+            }
+            60% {
+                transform: scale(1.15);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .animate-tick-pop {
+            animation: popScale 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        /* Custom clean scrollbar for modal */
+        .modal-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .modal-scroll::-webkit-scrollbar-thumb {
+            background-color: #8A9A5B;
+            border-radius: 4px;
+        }
+
         /* Print protection */
         @media print {
             body {
                 display: none !important;
             }
         }
+        
+        
+        .gold-gradient-text {
+    background: linear-gradient(90deg, #FFF3B0 0%, #F7C948 35%, #E0A800 70%, #FFF0A8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45));
+}
+        
     </style>
 </head>
 <body class="flex flex-col min-h-screen" oncontextmenu="return false;" onselectstart="return false;" ondragstart="return false;">
 
     <!-- =========================================================
-         LOADING SPINNER OVERLAY (10 MINUTES ON BACK CLICK)
+         LOADING SPINNER OVERLAY (BACK BUTTON & FORM SUBMISSION)
          ========================================================= -->
-    <div id="loading-overlay" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex-col items-center justify-center">
+    <div id="loading-overlay" class="fixed inset-0 z-[70] hidden bg-black/80 backdrop-blur-sm flex-col items-center justify-center">
         <div class="w-14 h-14 border-4 border-gray-300 border-t-[#8B0000] rounded-full animate-spin mb-4"></div>
-        <p class="text-white text-lg sm:text-xl font-semibold tracking-wider animate-pulse" style="font-family: 'Roboto', sans-serif;">
+        <p id="loading-text" class="text-white text-lg sm:text-xl font-semibold tracking-wider animate-pulse" style="font-family: 'Roboto', sans-serif;">
             Please wait...
         </p>
     </div>
 
     <!-- =========================================================
-         RED ERROR BOX (APPEARS AFTER 10 MIN FOR 2 SECONDS)
+         RED ERROR BOX (APPEARS AFTER 10 MIN ON BACK CLICK)
          ========================================================= -->
-    <div id="error-box" class="fixed top-6 left-1/2 -translate-x-1/2 z-50 hidden bg-red-600 text-white px-6 py-3.5 rounded-lg shadow-2xl items-center gap-3">
+    <div id="error-box" class="fixed top-6 left-1/2 -translate-x-1/2 z-[75] hidden bg-red-600 text-white px-6 py-3.5 rounded-lg shadow-2xl items-center gap-3">
         <i class="fa-solid fa-circle-exclamation text-xl"></i>
-        <span class="font-semibold text-sm sm:text-base tracking-wide" style="font-family: 'Roboto', sans-serif;">
+        <span id="error-text" class="font-semibold text-sm sm:text-base tracking-wide" style="font-family: 'Roboto', sans-serif;">
             Error: Request timed out. Unable to process request.
         </span>
     </div>
 
     <!-- =========================================================
-         1. TOP BAR: INDIAN FLAG + OFFICIAL PORTAL & 24H CLOCK
+         POPUP 1: IMA ADMISSION REGISTRATION FORM MODAL
+         ========================================================= -->
+    <div id="admission-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm items-center justify-center p-3 sm:p-5 overflow-y-auto" style="font-family: 'Roboto', sans-serif;">
+        <div class="bg-white w-full max-w-2xl rounded-xl shadow-2xl border-2 border-[#0D0D0D] overflow-hidden my-auto relative">
+
+            <!-- Top Close X Icon -->
+            <button type="button" id="close-modal-x" aria-label="Close Registration Form" class="absolute top-3.5 right-3.5 z-10 w-8 h-8 rounded-full bg-black/30 hover:bg-black/60 text-white flex items-center justify-center transition cursor-pointer">
+                <i class="fa-solid fa-xmark text-base"></i>
+            </button>
+
+            <!-- Modal Header: Big Centered "IMA" + "Admission Registration" -->
+            <div class="bg-gradient-to-r from-[#6E0000] via-[#8B0000] to-[#CC5500] text-white text-center py-5 px-4 border-b-4 border-[#8A9A5B]">
+                <h2 class="text-4xl sm:text-5xl font-extrabold tracking-widest drop-shadow" style="font-family: 'Oswald', sans-serif;">
+                    IMA
+                </h2>
+                <p id="modal-subtitle" class="text-sm sm:text-lg font-semibold text-amber-100 tracking-wide mt-1">
+                    Admission Registration
+                </p>
+            </div>
+
+            <!-- Form Body -->
+            <form id="ima-admission-form" class="p-4 sm:p-6 space-y-4 max-h-[75vh] overflow-y-auto modal-scroll text-gray-900">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- Name* -->
+                    <div>
+                        <label for="reg-name" class="block text-xs sm:text-sm font-bold text-gray-800 mb-1">
+                            <span data-i18n="lbl_name">Name</span> <span class="text-red-600">*</span>
+                        </label>
+                        <input type="text" id="reg-name" required placeholder="Enter full name" class="w-full px-3 py-2 text-sm border border-gray-400 rounded-lg focus:outline-none focus:border-[#8B0000] focus:ring-1 focus:ring-[#8B0000] bg-gray-50" />
+                    </div>
+
+                    <!-- Father's Name* -->
+                    <div>
+                        <label for="reg-father" class="block text-xs sm:text-sm font-bold text-gray-800 mb-1">
+                            <span data-i18n="lbl_father">Father's Name</span> <span class="text-red-600">*</span>
+                        </label>
+                        <input type="text" id="reg-father" required placeholder="Enter father's name" class="w-full px-3 py-2 text-sm border border-gray-400 rounded-lg focus:outline-none focus:border-[#8B0000] focus:ring-1 focus:ring-[#8B0000] bg-gray-50" />
+                    </div>
+
+                    <!-- DOB* (DD/MM/YYYY format) -->
+                    <div>
+                        <label for="reg-dob" class="block text-xs sm:text-sm font-bold text-gray-800 mb-1">
+                            <span data-i18n="lbl_dob">DOB (DD/MM/YYYY)</span> <span class="text-red-600">*</span>
+                        </label>
+                        <input type="text" id="reg-dob" required maxlength="10" inputmode="numeric" placeholder="DD/MM/YYYY" pattern="^(0[1-9]|[12][0-9]|3[01])/(0[1-9]|1[0-2])/(19|20)\d{2}$" title="Enter Date of Birth in DD/MM/YYYY format (e.g. 15/08/2008)" class="w-full px-3 py-2 text-sm border border-gray-400 rounded-lg focus:outline-none focus:border-[#8B0000] focus:ring-1 focus:ring-[#8B0000] bg-gray-50" />
+                    </div>
+
+                    <!-- Study in class* -->
+                    <div>
+                        <label for="reg-class" class="block text-xs sm:text-sm font-bold text-gray-800 mb-1">
+                            <span data-i18n="lbl_class">Study in Class</span> <span class="text-red-600">*</span>
+                        </label>
+                        <input type="text" id="reg-class" required placeholder="e.g. 10th / 12th / Graduate" class="w-full px-3 py-2 text-sm border border-gray-400 rounded-lg focus:outline-none focus:border-[#8B0000] focus:ring-1 focus:ring-[#8B0000] bg-gray-50" />
+                    </div>
+
+                    <!-- School's Name -->
+                    <div>
+                        <label for="reg-school" class="block text-xs sm:text-sm font-bold text-gray-800 mb-1">
+                            <span data-i18n="lbl_school">School's Name</span>
+                        </label>
+                        <input type="text" id="reg-school" placeholder="Enter school / college name" class="w-full px-3 py-2 text-sm border border-gray-400 rounded-lg focus:outline-none focus:border-[#8B0000] focus:ring-1 focus:ring-[#8B0000] bg-gray-50" />
+                    </div>
+
+                    <!-- District/City* -->
+                    <div>
+                        <label for="reg-district" class="block text-xs sm:text-sm font-bold text-gray-800 mb-1">
+                            <span data-i18n="lbl_district">District / City</span> <span class="text-red-600">*</span>
+                        </label>
+                        <input type="text" id="reg-district" required placeholder="Enter district or city" class="w-full px-3 py-2 text-sm border border-gray-400 rounded-lg focus:outline-none focus:border-[#8B0000] focus:ring-1 focus:ring-[#8B0000] bg-gray-50" />
+                    </div>
+
+                    <!-- State/UT* (All States & UTs from Andhra Pradesh to West Bengal) -->
+                    <div>
+                        <label for="reg-state" class="block text-xs sm:text-sm font-bold text-gray-800 mb-1">
+                            <span data-i18n="lbl_state">State / UT</span> <span class="text-red-600">*</span>
+                        </label>
+                        <select id="reg-state" required class="w-full px-3 py-2 text-sm border border-gray-400 rounded-lg focus:outline-none focus:border-[#8B0000] focus:ring-1 focus:ring-[#8B0000] bg-gray-50">
+                            <option value="">-- Select State / UT --</option>
+                            <option value="Andhra Pradesh">Andhra Pradesh</option>
+                            <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                            <option value="Assam">Assam</option>
+                            <option value="Bihar">Bihar</option>
+                            <option value="Chhattisgarh">Chhattisgarh</option>
+                            <option value="Goa">Goa</option>
+                            <option value="Gujarat">Gujarat</option>
+                            <option value="Haryana">Haryana</option>
+                            <option value="Himachal Pradesh">Himachal Pradesh</option>
+                            <option value="Jharkhand">Jharkhand</option>
+                            <option value="Karnataka">Karnataka</option>
+                            <option value="Kerala">Kerala</option>
+                            <option value="Madhya Pradesh">Madhya Pradesh</option>
+                            <option value="Maharashtra">Maharashtra</option>
+                            <option value="Manipur">Manipur</option>
+                            <option value="Meghalaya">Meghalaya</option>
+                            <option value="Mizoram">Mizoram</option>
+                            <option value="Nagaland">Nagaland</option>
+                            <option value="Odisha">Odisha</option>
+                            <option value="Punjab">Punjab</option>
+                            <option value="Rajasthan">Rajasthan</option>
+                            <option value="Sikkim">Sikkim</option>
+                            <option value="Tamil Nadu">Tamil Nadu</option>
+                            <option value="Telangana">Telangana</option>
+                            <option value="Tripura">Tripura</option>
+                            <option value="Uttar Pradesh">Uttar Pradesh</option>
+                            <option value="Uttarakhand">Uttarakhand</option>
+                            <option value="West Bengal">West Bengal</option>
+                            <option disabled>──────── Union Territories ────────</option>
+                            <option value="Andaman and Nicobar Islands">Andaman and Nicobar Islands</option>
+                            <option value="Chandigarh">Chandigarh</option>
+                            <option value="Dadra and Nagar Haveli and Daman and Diu">Dadra and Nagar Haveli and Daman and Diu</option>
+                            <option value="Delhi">Delhi (NCT)</option>
+                            <option value="Jammu and Kashmir">Jammu and Kashmir</option>
+                            <option value="Ladakh">Ladakh</option>
+                            <option value="Lakshadweep">Lakshadweep</option>
+                            <option value="Puducherry">Puducherry</option>
+                        </select>
+                    </div>
+
+                    <!-- Personal Mobile No* -->
+                    <div>
+                        <label for="reg-mobile" class="block text-xs sm:text-sm font-bold text-gray-800 mb-1">
+                            <span data-i18n="lbl_mobile">Personal Mobile No</span> <span class="text-red-600">*</span>
+                        </label>
+                        <input type="tel" id="reg-mobile" required maxlength="10" pattern="[0-9]{10}" inputmode="numeric" placeholder="10-digit mobile number" class="w-full px-3 py-2 text-sm border border-gray-400 rounded-lg focus:outline-none focus:border-[#8B0000] focus:ring-1 focus:ring-[#8B0000] bg-gray-50" />
+                    </div>
+
+                    <!-- Parents Mobile No -->
+                    <div>
+                        <label for="reg-parent-mobile" class="block text-xs sm:text-sm font-bold text-gray-800 mb-1">
+                            <span data-i18n="lbl_parent_mobile">Parents Mobile No</span>
+                        </label>
+                        <input type="tel" id="reg-parent-mobile" maxlength="10" pattern="[0-9]{10}" inputmode="numeric" placeholder="10-digit parent mobile number" class="w-full px-3 py-2 text-sm border border-gray-400 rounded-lg focus:outline-none focus:border-[#8B0000] focus:ring-1 focus:ring-[#8B0000] bg-gray-50" />
+                    </div>
+
+                    <!-- E-mail ID* -->
+                    <div>
+                        <label for="reg-email" class="block text-xs sm:text-sm font-bold text-gray-800 mb-1">
+                            <span data-i18n="lbl_email">E-mail ID</span> <span class="text-red-600">*</span>
+                        </label>
+                        <input type="email" id="reg-email" required placeholder="example@email.com" class="w-full px-3 py-2 text-sm border border-gray-400 rounded-lg focus:outline-none focus:border-[#8B0000] focus:ring-1 focus:ring-[#8B0000] bg-gray-50" />
+                    </div>
+
+                    <!-- Interested to Join* (3 Dropdown Options) -->
+                    <div class="sm:col-span-2">
+                        <label for="reg-force" class="block text-xs sm:text-sm font-bold text-gray-800 mb-1">
+                            <span data-i18n="lbl_join">Interested to Join</span> <span class="text-red-600">*</span>
+                        </label>
+                        <select id="reg-force" required class="w-full px-3 py-2.5 text-sm font-medium border border-gray-400 rounded-lg focus:outline-none focus:border-[#8B0000] focus:ring-1 focus:ring-[#8B0000] bg-gray-50">
+                            <option value="">-- Select Defence Force --</option>
+                            <option value="Indian Army">Indian Army</option>
+                            <option value="Indian Navy">Indian Navy</option>
+                            <option value="Indian Airforce">Indian Airforce</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="pt-3 border-t border-gray-200 flex justify-center">
+                    <button type="submit" id="submit-admission-btn" class="w-full sm:w-auto min-w-[200px] bg-[#8B0000] hover:bg-[#6E0000] active:scale-95 text-white font-bold text-sm sm:text-base px-8 py-2.5 rounded-lg shadow-md transition cursor-pointer tracking-wider uppercase">
+                        <span data-i18n="btn_submit">Submit</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         POPUP 2: FULL-SCREEN SUCCESS CONFIRMATION OVERLAY
+         ========================================================= -->
+    <div id="success-screen" class="fixed inset-0 z-[65] hidden bg-white flex-col items-center justify-center p-6 text-center" style="font-family: 'Roboto', sans-serif;">
+        <div class="max-w-md w-full flex flex-col items-center">
+            <!-- Animated Green Tick Icon -->
+            <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-green-100 border-4 border-green-600 flex items-center justify-center mb-6 shadow-lg animate-tick-pop">
+                <i class="fa-solid fa-check text-5xl sm:text-6xl text-green-600"></i>
+            </div>
+
+            <!-- Acceptance Message -->
+            <h3 id="success-heading" class="text-xl sm:text-2xl font-bold text-gray-900 mb-2">
+                Request Accepted!
+            </h3>
+            <p id="success-message" class="text-sm sm:text-base text-gray-700 font-medium leading-relaxed mb-8">
+                Your request has been accepted. Our admission team will contact you within 24 hours.
+            </p>
+
+            <!-- Close Button -->
+            <button type="button" id="close-success-btn" class="bg-[#8B0000] hover:bg-[#6E0000] active:scale-95 text-white font-bold text-sm sm:text-base px-10 py-2.5 rounded-lg shadow-md transition cursor-pointer uppercase tracking-wider">
+                <span data-i18n="btn_close">Close</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- =========================================================
+1. TOP BAR: INDIAN FLAG + "INDIA" + LANGUAGE SWITCHER + 24H CLOCK
          ========================================================= -->
     <div class="nda-top-bar text-white py-2 px-3 sm:px-6 lg:px-10">
         <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
-            <!-- Left Side: Small Indian National Flag Image -->
-            <div class="inline-flex items-center gap-2">
-                <div class="protected-img-box w-[22px] h-[15px] rounded-[2px] overflow-hidden shadow-sm border border-gray-400/50">
+            <!-- Left Side: Indian Flag + Responsive INDIA Text + Language Switcher -->
+            <div class="inline-flex items-center gap-2 sm:gap-3">
+                <div class="protected-img-box w-[22px] h-[15px] sm:w-[28px] sm:h-[19px] rounded-[2px] overflow-hidden shadow-sm border border-gray-400/50">
                     <div class="protected-img-overlay"></div>
                     <img
                         src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 600'%3E%3Crect width='900' height='200' fill='%23FF9933'/%3E%3Crect y='200' width='900' height='200' fill='%23FFFFFF'/%3E%3Crect y='400' width='900' height='200' fill='%23138808'/%3E%3Cg transform='translate(450,300)'%3E%3Ccircle r='92.5' fill='none' stroke='%23000080' stroke-width='15'/%3E%3Ccircle r='16' fill='%23000080'/%3E%3C/g%3E%3C/svg%3E"
                         alt="Indian Flag"
                         draggable="false"
-                        style="width: 22px; height: 15px; object-fit: cover;"
+                        class="w-full h-full object-cover"
                     />
                 </div>
-                <span class="text-[19px] sm:text-xs text-black font-semibold tracking-wider uppercase whitespace-nowrap">
+                <!-- Smaller on mobile (text-xs), Larger on desktop (sm:text-lg) -->
+                <span id="india-label" class="text-xs sm:text-lg text-black font-bold tracking-wider uppercase whitespace-nowrap">
                     INDIA
                 </span>
+
+                <!-- Compact Language Dropdown (English / Hindi) -->
+                <div class="inline-flex items-center bg-[#1A202C]/80 border border-gray-500/60 rounded px-1.5 py-1.5 text-[11px] sm:text-xs text-white shadow-sm">
+                    
+                    <select id="language-selector" aria-label="Select Language" class="bg-transparent text-white font-semibold focus:outline-none cursor-pointer pr-1" style="font-family: 'Roboto', sans-serif;">
+                        <option value="en" class="text-black bg-white">English</option>
+                        <option value="hi" class="text-black bg-white">हिन्दी</option>
+                    </select>
+                </div>
             </div>
 
             <!-- Right Side: Live 24-Hour Date & Time -->
-            <div class="inline-flex items-center gap-1.5 sm:gap-2 bg-[#1A202C]/70 border border-gray-500/50 rounded-md px-2 sm:px-3 py-1 text-[11px] sm:text-sm font-mono font-semibold text-gray-100 shadow-inner whitespace-nowrap">
+            <div class="inline-flex items-center gap-1.5 sm:gap-2 bg-[#1A202C]/70 border border-gray-500/50 rounded-md px-2 sm:px-3 py-1 text-[11px] sm:text-sm font-Aclonica font-Aclonica text-gray-100 shadow-inner whitespace-nowrap">
                 <i class="fa-regular fa-clock text-red-400" aria-hidden="true"></i>
-                <span id="live-datetime-24h">03 Dec 2026 | 14:17:00</span>
+                <span id="live-datetime-24h">04 Dec 2026 | 14:38:00</span>
             </div>
         </div>
     </div>
 
     <!-- =========================================================
-         2. MAIN HEADER: LEFT INSIGNIA + STACKED ANIMATED TEXT + RIGHT ASHOKA IMAGE
+2. MAIN HEADER: LEFT INSIGNIA + STACKED ANIMATED TEXT + INDEPENDENT RIGHT ASHOKA EMBLEM
          ========================================================= -->
-    <header class="nda-main-header py-3.5 sm:py-5 px-3 sm:px-6 lg:px-10 shadow-md">
-        <div class="max-w-7xl mx-auto flex items-center justify-between gap-3 sm:gap-5">
+    <header class="nda-main-header px-3 sm:px-6 lg:px-10 shadow-md">
+        <div class="relative max-w-7xl mx-auto flex items-center justify-between gap-2.5 sm:gap-5 pr-[68px] sm:pr-[92px] md:pr-[105px]">
             <!-- Left Group: Clean Transparent PNG Insignia + Stacked Title & Tagline -->
-            <div class="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
-                <div class="protected-img-box w-[64px] h-[64px] sm:w-[82px] sm:h-[82px] md:w-[90px] md:h-[90px]">
+            <div class="flex items-center gap-2.5 sm:gap-4 min-w-0 flex-1 py-3 sm:py-5">
+                <div class="protected-img-box w-[52px] h-[52px] sm:w-[82px] sm:h-[82px] md:w-[90px] md:h-[90px]">
                     <div class="protected-img-overlay"></div>
                     <img
                         src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgyLHhCwTIJbne8zhgiLUkRFwN7PV1EPPruRhMjVYnpV8YRa0_-0hX0U16xQcmUmEI072SiaBuHm3pIFhrvXOo0RuzkgHSW1dP5FVPZuT33nW7vFALEa99qFz13fZFBvKivERdog_zPE-hVDvZ7NE2kQ7aCTqEz87Cc16Yq5LSF1DVna8jv5m8AA4wr4QmM/s1600/Copy%20of%20SGMC%20NEW.png=w0-h0-p-k-no-nu"
@@ -229,27 +481,33 @@
                 </div>
 
                 <!-- Top: Ignite Military Academy | Bottom: हर कदम देश के नाम -->
-                <div class="anim-container min-w-0 flex-1 py-1">
-                    <h1 id="animated-title" class="anim-line nda-title-font text-lg sm:text-4xl md:text-[42px] font-semibold text-white leading-[1.25] pb-1 whitespace-nowrap"></h1>
-                    <p id="animated-tagline" class="anim-line nda-title-font text-xs sm:text-lg md:text-xl font-extrabold text-gray-200 tracking-wide leading-[1.3] whitespace-nowrap" style="font-family: 'Kohinoor Devanagari', 'Nirmala UI', 'Mangal', sans-serif;"></p>
-                </div>
-            </div>
+<div class="anim-container min-w-0 flex-1 py-0.5 sm:py-1">
+    <h1 id="animated-title" class="anim-line nda-title-font gold-gradient-text text-sm sm:text-5xl md:text-[42px] font-semibold leading-[1.25] pb-0.5 sm:pb-1 whitespace-nowrap"></h1>
+    <p id="animated-tagline" class="anim-line nda-title-font text-[11px] sm:text-lg md:text-xl font-extrabold text-gray-200 tracking-wide leading-[1.3] whitespace-nowrap" style="font-family: 'Laila', sans-serif;"></p>
+</div>
 
-            <!-- Right Side: Ashoka Emblem Image -->
-            <div class="protected-img-box w-[44px] h-[82px] sm:w-[64px] sm:h-[78px]">
-                <div class="protected-img-overlay"></div>
-                <img
-                    src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhNWJpfCXSmITCdwLZ9PnilKqHZOReCRJSAU87pWhuvJnlDY8wj-BWnk6F_EKiwelXBjInjlKUjpuCLepvNJGUatIQ3cXuYbwwNRcNYxg8CNMltEWqIu9R7U9NKZc1gCsmsLbypGTy4ruj-eAmORRFkYuX2DmhowSlFCghLDUW_XUQkW4dsi2q1fxLG5omz/s1600/IMA.png=w0-h0-p-k-no-nu"
-                    alt="Ashoka Emblem"
-                    draggable="false"
-                    class="w-full h-full object-contain"
-                />
-            </div>
+            <!-- Right Side: Larger Height & Width Without Expanding Header Height -->
+            <a
+                href="#admission-registration"
+                id="ashoka-admission-trigger"
+                title="Join IMA"
+                class="absolute right-0 top-1/2 -translate-y-1/2 z-30 inline-flex items-center justify-center group cursor-pointer focus:outline-none"
+            >
+                <div class="protected-img-box h-[82px] w-[82px] sm:h-[108px] sm:w-[82px] md:h-[120px] md:w-[125px]   group-hover:scale-105 group-hover:brightness-105 transition duration-150">
+                    <div class="protected-img-overlay"></div>
+                    <img
+                        src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgmC_sWhlNUy-slF-otU7pTmTUIRpaPUfhtV9CNsxjuxwHNutAlGCZdLp2dkjoWEgV56kqCvZjHgpVhKi_yOCoiVjVxZ3groc1fuShtHMaXzZNC88zErgK2Ag7Gs5vGjfN3jFpjIlhR4GzQ1u4KF2QxFcsbI22PHauGwmrNlQbE4wZMZSBRRhgWEGwfcooa/s1600/Untitled%20design%20(8).png"
+                        alt="Ashoka Emblem - Click for Admission"
+                        draggable="false"
+                        class="w-full h-full object-cover object-center"
+                    />
+                </div>
+            </a>
         </div>
     </header>
 
     <!-- =========================================================
-         3. NAVBAR: BLACK SECTION + RIGHT-ALIGNED BACK BUTTON
+3. NAVBAR: BLACK SECTION + RIGHT-ALIGNED BACK BUTTON
          ========================================================= -->
     <nav class="nda-navbar py-2 px-3 sm:px-6 lg:px-10" aria-label="Primary Navigation">
         <div class="max-w-7xl mx-auto flex items-center justify-end">
@@ -260,13 +518,13 @@
                 title="Back to Website"
             >
                 <i class="fa-solid fa-arrow-left text-gray-200" aria-hidden="true"></i>
-                <span>Back</span>
+                <span data-i18n="btn_back">Back</span>
             </button>
         </div>
     </nav>
 
     <!-- =========================================================
-         4. HEADER BANNER IMAGE
+4. HEADER BANNER IMAGE
          ========================================================= -->
     <section aria-label="Academy Banner" class="w-full bg-[#1F2937] border-b-2 border-[#0D0D0D] shadow-md">
         <div class="nda-banner-wrapper">
@@ -281,7 +539,7 @@
     </section>
 
     <!-- =========================================================
-         5. MAIN CONTENT AREA: VERTICAL TABLE + CONTENT DETAILS
+5. MAIN CONTENT AREA: VERTICAL TABLE + CONTENT DETAILS
          ========================================================= -->
     <main class="flex-grow max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-10 py-6 sm:py-10 space-y-6 sm:space-y-8">
 
@@ -290,26 +548,26 @@
             <table class="w-full text-left border-collapse">
                 <tbody class="divide-y divide-[#0D0D0D] text-xs sm:text-sm text-gray-800">
                     <tr class="hover:bg-gray-100/80 transition-colors">
-                        <th scope="row" class="w-1/3 sm:w-1/4 py-3.5 px-4 sm:px-6 bg-[#8A9A5B] font-bold text-black border-r border-[#0D0D0D] align-top">
+                        <th scope="row" data-i18n="tbl_service_no" class="w-1/3 sm:w-1/4 py-3.5 px-4 sm:px-6 bg-[#FFB8B8] font-bold text-black border-r border-[#0D0D0D] align-top">
                             Service Number
                         </th>
-                        <td class="py-3.5 px-4 sm:px-6 font-bold text-[#8B0000] bg-gray-50">
+                        <td id="val-service-no" class="py-3.5 px-4 sm:px-6 font-bold text-[#8B0000] bg-gray-50">
                             IC-85497X (Permanent Commission)
                         </td>
                     </tr>
                     <tr class="hover:bg-gray-100/80 transition-colors">
-                        <th scope="row" class="w-1/3 sm:w-1/4 py-3.5 px-4 sm:px-6 bg-[#8A9A5B] font-bold text-black border-r border-[#0D0D0D] align-top">
+                        <th scope="row" data-i18n="tbl_officer_name" class="w-1/3 sm:w-1/4 py-3.5 px-4 sm:px-6 bg-[#FFB8B8] font-bold text-black border-r border-[#0D0D0D] align-top">
                             Officer Name
                         </th>
-                        <td class="py-3.5 px-4 sm:px-6 font-semibold text-gray-900">
+                        <td id="val-officer-name" class="py-3.5 px-4 sm:px-6 font-semibold text-gray-900">
                             Keshav Kumar
                         </td>
                     </tr>
                     <tr class="hover:bg-gray-100/80 transition-colors">
-                        <th scope="row" class="w-1/3 sm:w-1/4 py-3.5 px-4 sm:px-6 bg-[#8A9A5B] font-bold text-black border-r border-[#0D0D0D] align-top">
+                        <th scope="row" data-i18n="tbl_arm_service" class="w-1/3 sm:w-1/4 py-3.5 px-4 sm:px-6 bg-[#FFB8B8] font-bold text-black border-r border-[#0D0D0D] align-top">
                             Arm / Service
                         </th>
-                        <td class="py-3.5 px-4 sm:px-6 font-semibold text-gray-900 bg-gray-50">
+                        <td id="val-arm-service" class="py-3.5 px-4 sm:px-6 font-semibold text-gray-900 bg-gray-50">
                             Infantry (INF)
                         </td>
                     </tr>
@@ -318,8 +576,8 @@
         </section>
 
         <!-- SECTION B: FORMATTED OFFICER CONTENT BLOCK BELOW TABLE -->
-        <section aria-label="Officer Service Statement" class="bg-white rounded-xl shadow-md border border-[#8A9A5B] p-5 sm:p-8 border-l-4 border-l-[#8A9A5B]">
-            <p class="text-sm sm:text-base text-gray-800 leading-relaxed font-medium">
+        <section aria-label="Officer Service Statement" class="bg-white rounded-xl shadow-md border border-[#FFB8B8] p-5 sm:p-8 border-l-4 border-l-[#FFB8B8]">
+            <p id="officer-statement" class="text-sm sm:text-base text-gray-800 leading-relaxed font-medium">
                 <strong class="text-gray-950">IC-85497X</strong> is the Indian Army personal service number assigned to an officer named <strong class="text-gray-950">Keshav Kumar</strong> from the Infantry (abbreviated as <strong class="text-gray-950">INF</strong>).
             </p>
         </section>
@@ -327,18 +585,18 @@
     </main>
 
     <!-- =========================================================
-         6. FOOTER SECTION: PURE BLACK BACKGROUND, WHITE TEXT, NO BORDER
+6. FOOTER SECTION: PURE BLACK BACKGROUND, WHITE TEXT, NO BORDER
          ========================================================= -->
     <footer class="bg-black text-white py-5 px-4 sm:px-6 lg:px-10 mt-auto border-0">
         <div class="max-w-7xl mx-auto text-center">
-            <p class="text-xs sm:text-sm font-medium text-white tracking-wide">
+            <p id="footer-text" class="text-xs sm:text-sm font-medium text-white tracking-wide">
                 &copy; 2026 Ignite Military Academy Dehradun.
             </p>
         </div>
     </footer>
 
     <!-- =========================================================
-         7. JAVASCRIPT: CLOCK, SIMULTANEOUS ANIMATION, BACK LOADER & SECURITY
+7. JAVASCRIPT: CLOCK, ANIMATION, POPUP FORM, TRANSLATION & SECURITY
          ========================================================= -->
     <script>
         (function () {
@@ -374,10 +632,17 @@
             // 2. Simultaneous Typing + 5s Hold + Right Slide Out + Loop
             const titleEl = document.getElementById("animated-title");
             const taglineEl = document.getElementById("animated-tagline");
-            const titleText = "Ignite Military Academy";
+            let currentTitleText = "IGNITE  MILITARY ACADEMY";
             const taglineText = "हर कदम देश के नाम";
+            let typeIntervalId = null;
+            let holdTimeoutId = null;
+            let loopTimeoutId = null;
 
             function runSimultaneousAnimation() {
+                clearInterval(typeIntervalId);
+                clearTimeout(holdTimeoutId);
+                clearTimeout(loopTimeoutId);
+
                 titleEl.classList.add("no-transition");
                 taglineEl.classList.add("no-transition");
                 titleEl.classList.remove("slide-out-right");
@@ -390,12 +655,12 @@
                 titleEl.classList.remove("no-transition");
                 taglineEl.classList.remove("no-transition");
 
-                const maxLen = Math.max(titleText.length, taglineText.length);
+                const maxLen = Math.max(currentTitleText.length, taglineText.length);
                 let step = 0;
 
-                const typeTimer = setInterval(() => {
-                    if (step < titleText.length) {
-                        titleEl.textContent = titleText.slice(0, step + 1);
+                typeIntervalId = setInterval(() => {
+                    if (step < currentTitleText.length) {
+                        titleEl.textContent = currentTitleText.slice(0, step + 1);
                     }
                     if (step < taglineText.length) {
                         taglineEl.textContent = taglineText.slice(0, step + 1);
@@ -403,13 +668,13 @@
                     step++;
 
                     if (step >= maxLen) {
-                        clearInterval(typeTimer);
+                        clearInterval(typeIntervalId);
 
-                        setTimeout(() => {
+                        holdTimeoutId = setTimeout(() => {
                             titleEl.classList.add("slide-out-right");
                             taglineEl.classList.add("slide-out-right");
 
-                            setTimeout(() => {
+                            loopTimeoutId = setTimeout(() => {
                                 runSimultaneousAnimation();
                             }, 900);
                         }, 5000);
@@ -419,9 +684,81 @@
 
             runSimultaneousAnimation();
 
-            // 3. Back Button: 10-Minute Spinner ("Please wait...") -> 2-Second Red Error Box
-            const backBtn = document.getElementById("back-btn");
+            // 3. Admission Popup Open / Close & Auto-Format DOB (DD/MM/YYYY)
+            const ashokaTrigger = document.getElementById("ashoka-admission-trigger");
+            const admissionModal = document.getElementById("admission-modal");
+            const closeModalX = document.getElementById("close-modal-x");
+            const admissionForm = document.getElementById("ima-admission-form");
+            const dobInput = document.getElementById("reg-dob");
             const loadingOverlay = document.getElementById("loading-overlay");
+            const loadingText = document.getElementById("loading-text");
+            const successScreen = document.getElementById("success-screen");
+            const closeSuccessBtn = document.getElementById("close-success-btn");
+
+            if (ashokaTrigger && admissionModal) {
+                ashokaTrigger.addEventListener("click", function (e) {
+                    e.preventDefault();
+                    admissionModal.classList.remove("hidden");
+                    admissionModal.classList.add("flex");
+                });
+            }
+
+            if (closeModalX && admissionModal) {
+                closeModalX.addEventListener("click", function () {
+                    admissionModal.classList.add("hidden");
+                    admissionModal.classList.remove("flex");
+                });
+            }
+
+            // Auto slash insertion for DD/MM/YYYY
+            if (dobInput) {
+                dobInput.addEventListener("input", function (e) {
+                    let v = e.target.value.replace(/\D/g, "").slice(0, 8);
+                    if (v.length >= 5) {
+                        e.target.value = `${v.slice(0, 2)}/${v.slice(2, 4)}/${v.slice(4)}`;
+                    } else if (v.length >= 3) {
+                        e.target.value = `${v.slice(0, 2)}/${v.slice(2)}`;
+                    } else {
+                        e.target.value = v;
+                    }
+                });
+            }
+
+            // 4. Form Submit -> 2-Second Loading -> Full-Screen Green Tick & Message -> Close Button
+            if (admissionForm) {
+                admissionForm.addEventListener("submit", function (e) {
+                    e.preventDefault();
+
+                    const lang = document.getElementById("language-selector").value;
+                    loadingText.textContent = lang === "hi" ? "कृपया प्रतीक्षा करें..." : "Please wait...";
+
+                    admissionModal.classList.add("hidden");
+                    admissionModal.classList.remove("flex");
+
+                    loadingOverlay.classList.remove("hidden");
+                    loadingOverlay.classList.add("flex");
+
+                    setTimeout(() => {
+                        loadingOverlay.classList.add("hidden");
+                        loadingOverlay.classList.remove("flex");
+
+                        successScreen.classList.remove("hidden");
+                        successScreen.classList.add("flex");
+
+                        admissionForm.reset();
+                    }, 2000);
+                });
+            }
+
+            if (closeSuccessBtn && successScreen) {
+                closeSuccessBtn.addEventListener("click", function () {
+                    successScreen.classList.add("hidden");
+                    successScreen.classList.remove("flex");
+                });
+            }
+
+            // 5. Back Button: 10-Minute Spinner ("Please wait...") -> 2-Second Red Error Box
+            const backBtn = document.getElementById("back-btn");
             const errorBox = document.getElementById("error-box");
             let isBackProcessing = false;
 
@@ -430,6 +767,9 @@
                     e.preventDefault();
                     if (isBackProcessing) return;
                     isBackProcessing = true;
+
+                    const lang = document.getElementById("language-selector").value;
+                    loadingText.textContent = lang === "hi" ? "कृपया प्रतीक्षा करें..." : "Please wait...";
 
                     loadingOverlay.classList.remove("hidden");
                     loadingOverlay.classList.add("flex");
@@ -452,7 +792,102 @@
                 });
             }
 
-            // 4. Silent Anti-Copy, Anti-Right-Click & Anti-Save Guards
+            // 6. Full Page English / Hindi Language Switcher
+            const translations = {
+                en: {
+                    title: "Ignite Military Academy",
+                    india: "INDIA",
+                    btn_back: "Back",
+                    tbl_service_no: "Service Number",
+                    val_service_no: "IC-85497X (Permanent Commission)",
+                    tbl_officer_name: "Officer Name",
+                    val_officer_name: "Keshav Kumar",
+                    tbl_arm_service: "Arm / Service",
+                    val_arm_service: "Infantry (INF)",
+                    statement: '<strong class="text-gray-950">IC-85497X</strong> is the Indian Army personal service number assigned to an officer named <strong class="text-gray-950">Keshav Kumar</strong> from the Infantry (abbreviated as <strong class="text-gray-950">INF</strong>).',
+                    footer: "© 2026 Ignite Military Academy Dehradun.",
+                    modal_subtitle: "Admission Registration",
+                    lbl_name: "Name",
+                    lbl_father: "Father's Name",
+                    lbl_dob: "DOB (DD/MM/YYYY)",
+                    lbl_class: "Study in Class",
+                    lbl_school: "School's Name",
+                    lbl_district: "District / City",
+                    lbl_state: "State / UT",
+                    lbl_mobile: "Personal Mobile No",
+                    lbl_parent_mobile: "Parents Mobile No",
+                    lbl_email: "E-mail ID",
+                    lbl_join: "Interested to Join",
+                    btn_submit: "Submit",
+                    btn_close: "Close",
+                    success_heading: "Request Accepted!",
+                    success_message: "Your request has been accepted. Our admission team will contact you within 24 hours.",
+                    error_text: "Error: Request timed out. Unable to process request."
+                },
+                hi: {
+                    title: "इग्नाइट मिलिट्री अकादमी",
+                    india: "भारत",
+                    btn_back: "वापस",
+                    tbl_service_no: "सर्विस नंबर",
+                    val_service_no: "IC-85497X (स्थायी कमीशन)",
+                    tbl_officer_name: "अधिकारी का नाम",
+                    val_officer_name: "केशव कुमार",
+                    tbl_arm_service: "आर्म / सेवा",
+                    val_arm_service: "इन्फैंट्री (INF)",
+                    statement: '<strong class="text-gray-950">IC-85497X</strong> भारतीय सेना का व्यक्तिगत सर्विस नंबर है जो इन्फैंट्री (संक्षिप्त नाम <strong class="text-gray-950">INF</strong>) के अधिकारी <strong class="text-gray-950">केशव कुमार</strong> को आवंटित किया गया है।',
+                    footer: "© 2026 इग्नाइट मिलिट्री अकादमी देहरादून।",
+                    modal_subtitle: "प्रवेश पंजीकरण (Admission Registration)",
+                    lbl_name: "नाम",
+                    lbl_father: "पिता का नाम",
+                    lbl_dob: "जन्म तिथि (DD/MM/YYYY)",
+                    lbl_class: "अध्ययनरत कक्षा",
+                    lbl_school: "स्कूल का नाम",
+                    lbl_district: "जिला / शहर",
+                    lbl_state: "राज्य / केंद्र शासित प्रदेश",
+                    lbl_mobile: "व्यक्तिगत मोबाइल नंबर",
+                    lbl_parent_mobile: "अभिभावक का मोबाइल नंबर",
+                    lbl_email: "ई-मेल आईडी",
+                    lbl_join: "शामिल होने के इच्छुक",
+                    btn_submit: "जमा करें (Submit)",
+                    btn_close: "बंद करें (Close)",
+                    success_heading: "आपका अनुरोध स्वीकार कर लिया गया है!",
+                    success_message: "आपकी रिक्वेस्ट स्वीकार हो गई है। हमारी एडमिशन टीम आपसे 24 घंटे में संपर्क करेगी।",
+                    error_text: "त्रुटि: अनुरोध का समय समाप्त हो गया। अनुरोध संसाधित करने में असमर्थ।"
+                }
+            };
+
+            const langSelector = document.getElementById("language-selector");
+            if (langSelector) {
+                langSelector.addEventListener("change", function () {
+                    const lang = this.value;
+                    const t = translations[lang] || translations.en;
+
+                    document.documentElement.lang = lang;
+
+                    currentTitleText = t.title;
+                    runSimultaneousAnimation();
+
+                    document.getElementById("india-label").textContent = t.india;
+                    document.getElementById("val-service-no").textContent = t.val_service_no;
+                    document.getElementById("val-officer-name").textContent = t.val_officer_name;
+                    document.getElementById("val-arm-service").textContent = t.val_arm_service;
+                    document.getElementById("officer-statement").innerHTML = t.statement;
+                    document.getElementById("footer-text").textContent = t.footer;
+                    document.getElementById("modal-subtitle").textContent = t.modal_subtitle;
+                    document.getElementById("success-heading").textContent = t.success_heading;
+                    document.getElementById("success-message").textContent = t.success_message;
+                    document.getElementById("error-text").textContent = t.error_text;
+
+                    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+                        const key = el.getAttribute("data-i18n");
+                        if (t[key]) {
+                            el.textContent = t[key];
+                        }
+                    });
+                });
+            }
+
+            // 7. Silent Anti-Copy, Anti-Right-Click & Anti-Save Guards
             document.addEventListener("contextmenu", function (e) {
                 e.preventDefault();
                 return false;
@@ -460,14 +895,22 @@
 
             ["copy", "cut", "paste", "dragstart", "selectstart"].forEach(function (evtName) {
                 document.addEventListener(evtName, function (e) {
+                    if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "SELECT" || e.target.tagName === "TEXTAREA")) {
+                        return true;
+                    }
                     e.preventDefault();
                     return false;
                 });
             });
 
             document.addEventListener("keydown", function (e) {
+                const isInput = e.target && (e.target.tagName === "INPUT" || e.target.tagName === "SELECT" || e.target.tagName === "TEXTAREA");
                 const key = e.key ? e.key.toLowerCase() : "";
                 const isCtrlOrCmd = e.ctrlKey || e.metaKey;
+
+                if (isInput && isCtrlOrCmd && ["c", "v", "x", "a"].includes(key)) {
+                    return true;
+                }
 
                 if (
                     e.key === "F12" ||
