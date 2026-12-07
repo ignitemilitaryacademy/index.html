@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mani E-Book - Free Online Books Collection</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ================= GLOBAL RESET & FULL WIDTH ================= */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            line-height: 1.5;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* ================= ONE-BY-ONE SCROLL REVEAL ================= */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.6s ease-out, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+
+        .scroll-reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ================= 1. TOP UTILITY BAR ================= */
+        .top-utility-bar {
+            width: 100%;
+            background-color: #111827;
+            color: #ffffff;
+            padding: 8px 20px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 18px;
+            font-size: 13px;
+            flex-wrap: wrap;
+        }
+
+        .top-utility-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .lang-select {
+            background-color: #1f2937;
+            color: #ffffff;
+            border: 1px solid #4b5563;
+            border-radius: 4px;
+            padding: 4px 10px;
+            font-size: 13px;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .lang-select:focus {
+            border-color: #ef4444;
+        }
+
+        /* ================= 2. MAIN HEADER (LEFT LOGO + RIGHT NAVBAR) ================= */
+        .main-header {
+            width: 100%;
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 9990;
+        }
+
+        .header-inner {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .site-logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .site-logo img {
+            height: 48px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .nav-right-group {
+            display: flex;
+            align-items: center;
+            margin-left: auto;
+            position: relative;
+        }
+
+        .navbar-links {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            list-style: none;
+        }
+
+        .navbar-links a {
+            text-decoration: none;
+            color: #1e293b;
+            font-weight: 600;
+            font-size: 15px;
+            transition: color 0.25s;
+        }
+
+        .navbar-links a:hover {
+            color: #d32f2f;
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #1e293b;
+            cursor: pointer;
+        }
+
+        /* ================= 3. FULL-WIDTH BANNERS & CENTERED TOP E-BOOKS ================= */
+        .full-width-banner {
+            width: 100%;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+
+        .full-width-banner img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+        }
+
+        .buttons-row-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 20px;
+            width: 100%;
+        }
+
+        .lib-animated-btn {
+            background: #2563eb;
+            color: white;
+            padding: 10px 22px;
+            font-size: 14px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+            animation: pulseBtn 2s infinite;
+        }
+
+        @keyframes pulseBtn {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.04); }
+            100% { transform: scale(1); }
+        }
+
+        .page-container {
+            width: 100%;
+            max-width: 1360px;
+            margin: 0 auto;
+            padding: 15px 20px 25px 20px;
+        }
+
+        .intro-text {
+            text-align: center;
+            max-width: 900px;
+            margin: 10px auto 24px auto;
+            font-size: 16px;
+            color: #334155;
+            padding: 0 10px;
+        }
+
+        /* ================= 4. LIGHT CREAM COVER CONTAINER & ANIMATED BOOK TITLES ================= */
+        .book-3d-frame {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1 / 1.414;
+            perspective: 1200px;
+            background-color: #fdf8ee; /* Light Cream Container */
+            border: 1px solid #f2e6cf;
+            border-radius: 8px;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .book-3d-inner {
+            position: relative;
+            width: 88%;
+            height: 94%;
+            transform-style: preserve-3d;
+            transform-origin: left center;
+            border-radius: 3px 6px 6px 3px;
+            box-shadow:
+                -5px 6px 14px rgba(0, 0, 0, 0.22),
+                3px 0 0 #ffffff,
+                5px 0 0 #e2e8f0;
+        }
+
+        .book-3d-inner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 3px 6px 6px 3px;
+        }
+
+        /* Desktop Only: Book Open on Hover & Smooth Close on Mouse Leave */
+        @media (min-width: 769px) {
+            .book-3d-inner {
+                transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.65s ease;
+            }
+
+            .book-card:hover .book-3d-inner,
+            .bookslider-card:hover .book-3d-inner,
+            .mebook-cover:hover .book-3d-inner {
+                transform: rotateY(-38deg) translateX(6px) scale(1.02);
+                box-shadow: 10px 12px 24px rgba(0, 0, 0, 0.28);
+            }
+        }
+
+        /* Animated Book Title */
+        .book-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #0f172a;
+            display: inline-block;
+            animation: bookTitleFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes bookTitleFloat {
+            0%, 100% {
+                transform: translateY(0px);
+                color: #0f172a;
+            }
+            50% {
+                transform: translateY(-2px);
+                color: #b45309;
+            }
+        }
+
+        .book-author {
+            font-size: 13px;
+            color: #64748b;
+            margin-top: 4px;
+        }
+
+        /* ================= 5. FEATURED BOOK ("माँ जब तू थी, तब सब था") ================= */
+        .mebook-card {
+            width: 100%;
+            max-width: 1100px;
+            margin: 20px auto;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 18px;
+            padding: 24px;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+        }
+
+        .mebook-row {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .mebook-cover-wrapper {
+            width: 210px;
+            flex: 0 0 210px;
+        }
+
+        .mebook-most-read {
+            position: absolute;
+            left: 8px;
+            bottom: 8px;
+            padding: 5px 8px;
+            border-radius: 5px;
+            background: rgba(0, 0, 0, 0.78);
+            color: #ffffff;
+            font-size: 10px;
+            font-weight: 700;
+            z-index: 4;
+        }
+
+        .mebook-content {
+            flex: 1;
+        }
+
+        .mebook-readers {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            margin-bottom: 10px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: #d1fae5;
+            color: #065f46;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .mebook-reader-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #10b981;
+        }
+
+        .mebook-title {
+            font-size: 26px;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 10px;
+        }
+
+        .mebook-description {
+            color: #475569;
+            font-size: 15px;
+            line-height: 1.65;
+            margin-bottom: 18px;
+        }
+
+        .mebook-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 22px;
+            border-radius: 10px;
+            background: #2563eb;
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .mebook-button:hover {
+            background: #1d4ed8;
+        }
+
+        /* ================= 6. VIDEOS SECTION ================= */
+        .section-heading {
+            font-size: 24px;
+            font-weight: 800;
+            color: #0f172a;
+            margin: 25px 0 12px 0;
+            text-transform: uppercase;
+        }
+
+        .v-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            width: 100%;
+        }
+
+        .v-card {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1 / 1.414;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            background: #000;
+        }
+
+        .v-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .play-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255, 0, 0, 0.9);
+            color: #fff;
+            border-radius: 50%;
+            width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #fff;
+            font-size: 18px;
+        }
+
+        /* ================= 7. BOOKS COLLECTION SLIDER ================= */
+        .bookslider-container {
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+            padding: 10px 0;
+        }
+
+        .bookslider-track {
+            display: flex;
+            transition: transform 0.7s ease-in-out;
+            gap: 14px;
+        }
+
+        .bookslider-card {
+            flex: 0 0 calc(25% - 11px);
+            background: #fdf8ee;
+            border-radius: 8px;
+            border: 1px solid #f2e6cf;
+            overflow: hidden;
+        }
+
+        /* ================= 8. SHINE PROMO BANNER ================= */
+        .slider-container {
+            width: 100%;
+            margin: 25px auto;
+            overflow: hidden;
+            position: relative;
+            border-radius: 10px;
+        }
+
+        .slide-item {
+            width: 100%;
+            position: relative;
+        }
+
+        .slide-item img {
+            width: 100%;
+            height: auto;
+        }
+
+        .shine {
+            position: absolute;
+            top: 0;
+            left: -150%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.65) 50%, rgba(255,255,255,0) 100%);
+            transform: skewX(-25deg);
+            animation: shine-animation 2.5s infinite;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        @keyframes shine-animation {
+            0% { left: -150%; }
+            55% { left: 200%; }
+            100% { left: 200%; }
+        }
+
+        /* ================= 9. EXPLORE ALL BOOKS GRID ================= */
+        .book-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        .book-card {
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            background: #fdf8ee;
+            border: 1px solid #f2e6cf;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+            transition: transform 0.25s ease;
+        }
+
+        .book-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .new-badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 42px;
+            z-index: 5;
+        }
+
+        .book-info {
+            padding: 12px 10px;
+            text-align: center;
+            background: #ffffff;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* ================= 10. TOTAL VISITORS SECTION ================= */
+        .visitor-section {
+            width: 100%;
+            max-width: 900px;
+            margin: 34px auto 12px auto;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: #ffffff;
+            border-radius: 14px;
+            padding: 24px 20px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
+        }
+
+        .visitor-label {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: #fde047;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .visitor-count {
+            font-size: 36px;
+            font-weight: 900;
+            color: #ffffff;
+            letter-spacing: 1px;
+        }
+
+        /* ================= 11. 6-SECOND BOTTOM-MID CONSENT BANNER ================= */
+        .consent-banner {
+            display: none;
+            position: fixed;
+            bottom: 18%;
+            left: 50%;
+            transform: translateX(-50%) translateY(45px);
+            opacity: 0;
+            width: 92%;
+            max-width: 620px;
+            background-color: #18181b;
+            border: 2px solid #facc15;
+            border-radius: 14px;
+            padding: 22px 24px;
+            box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45);
+            z-index: 99999;
+            text-align: center;
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+        }
+
+        .consent-banner.show {
+            display: block;
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .consent-text {
+            color: #fde047;
+            font-size: 15px;
+            font-weight: 600;
+            line-height: 1.55;
+            margin-bottom: 16px;
+        }
+
+        .consent-actions {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .consent-btn {
+            border: none;
+            border-radius: 8px;
+            padding: 9px 18px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .consent-btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.92;
+        }
+
+        .btn-accept {
+            background-color: #22c55e;
+            color: #ffffff;
+        }
+
+        .btn-reject {
+            background-color: #ef4444;
+            color: #ffffff;
+        }
+
+        .btn-skip {
+            background-color: #facc15;
+            color: #18181b;
+        }
+
+        /* ================= 12. POPUPS & FLOATING WIDGETS ================= */
+        .popup-overlay, .lib-overlay, .pop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.82);
+            z-index: 99995;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        .popup-content {
+            position: relative;
+            background: #fff;
+            padding: 8px;
+            border-radius: 10px;
+            max-width: 440px;
+            width: 100%;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: -14px;
+            right: -14px;
+            background: #d32f2f;
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        #custom-floating-wa {
+            position: fixed;
+            bottom: 22px;
+            left: 22px;
+            width: 54px;
+            height: 54px;
+            background-color: #25D366;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            z-index: 9990;
+        }
+
+        #custom-floating-wa svg {
+            width: 30px;
+            height: 30px;
+            fill: #fff;
+        }
+
+        .feedback-btn {
+            position: fixed;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%) rotate(90deg);
+            transform-origin: right top;
+            background-color: #007BFF;
+            color: #fff;
+            font-size: 13px;
+            font-weight: bold;
+            padding: 7px 14px;
+            text-decoration: none;
+            z-index: 9989;
+            letter-spacing: 1px;
+        }
+
+        #whats-new-container {
+            position: fixed;
+            right: 0;
+            bottom: 12%;
+            display: flex;
+            align-items: center;
+            transition: right 0.4s ease-in-out;
+            z-index: 9988;
+        }
+
+        #whats-new-container.active {
+            right: -220px;
+        }
+
+        .wn-trigger-btn {
+            background-color: #228B22;
+            color: #fff;
+            padding: 14px 7px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 12px;
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            border-radius: 0 8px 8px 0;
+        }
+
+        .wn-image-panel {
+            width: 220px;
+        }
+
+        .lib-popup {
+            background: #fff;
+            width: 95%;
+            max-width: 520px;
+            padding: 22px;
+            border-radius: 14px;
+            position: relative;
+            text-align: center;
+        }
+
+        .lib-close {
+            position: absolute;
+            top: 10px;
+            right: 16px;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        .lib-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 10px 0;
+            padding: 8px 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+        }
+
+        .lib-img-box {
+            width: 45px;
+            aspect-ratio: 1 / 1.414;
+        }
+
+        .lib-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .lib-title {
+            flex: 1;
+            text-align: left;
+            padding: 0 12px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .lib-read-btn {
+            width: 50px;
+            cursor: pointer;
+        }
+
+        .pop-in {
+            width: 95%;
+            max-width: 800px;
+            aspect-ratio: 16 / 9;
+            position: relative;
+        }
+
+        .pop-in iframe {
+            width: 100%;
+            height: 100%;
+            border: 2px solid #fff;
+        }
+
+        .cls {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: #fff;
+            font-size: 36px;
+            cursor: pointer;
+        }
+
+        /* ================= 13. CENTER RED FOOTER WITH WHITE TEXT ================= */
+        .site-footer {
+            width: 100%;
+            background-color: #d32f2f;
+            color: #ffffff;
+            text-align: center;
+            padding: 24px 16px;
+            margin-top: 24px;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .site-footer p {
+            margin: 4px 0;
+            color: #ffffff;
+        }
+
+        /* ================= MOBILE VIEW OVERRIDES ================= */
+        @media (max-width: 768px) {
+            .top-utility-bar {
+                justify-content: center;
+                padding: 8px 10px;
+                font-size: 12px;
+            }
+
+            .mobile-menu-toggle {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .navbar-links {
+                display: none;
+                flex-direction: column;
+                width: 200px;
+                background: #ffffff;
+                position: fixed;
+                top: 98px;
+                right: 12px;
+                padding: 14px 16px;
+                border-radius: 10px;
+                box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16);
+                gap: 12px;
+                align-items: flex-end;
+                z-index: 9992;
+            }
+
+            .navbar-links.open {
+                display: flex;
+            }
+
+            .site-logo img {
+                height: 38px;
+            }
+
+            /* Mobile Only: Hide image in "माँ जब तू थी, तब सब था" section */
+            .mebook-cover-wrapper {
+                display: none !important;
+            }
+
+            .mebook-row {
+                flex-direction: column;
+                text-align: center;
+                gap: 14px;
+            }
+
+            .bookslider-card {
+                flex: 0 0 calc(33.33% - 10px);
+            }
+
+            .book-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .v-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 8px;
+            }
+
+            .play-btn {
+                width: 34px;
+                height: 34px;
+                font-size: 12px;
+            }
+
+            .consent-banner {
+                width: 90%;
+                max-width: 360px;
+                padding: 15px 14px;
+                bottom: 16%;
+            }
+
+            .consent-text {
+                font-size: 12.5px;
+                margin-bottom: 12px;
+            }
+
+            .consent-btn {
+                padding: 7px 12px;
+                font-size: 11.5px;
+            }
+
+            .visitor-count {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. TOP RIGHT UTILITY BAR -->
+    <div class="top-utility-bar">
+        <div class="top-utility-item">
+            <i class="fa-solid fa-globe"></i>
+            <label for="languageSelector" id="langLabel">Language:</label>
+            <select id="languageSelector" class="lang-select notranslate" translate="no" onchange="applyLanguageTranslation(this.value)">
+                <option value="" selected>Select</option>
+                <option value="English">English</option>
+                <option value="Assamese">Assamese</option>
+                <option value="Bengali (Bangla)">Bengali (Bangla)</option>
+                <option value="Bodo">Bodo</option>
+                <option value="Dogri">Dogri</option>
+                <option value="Gujarati">Gujarati</option>
+                <option value="Hindi">Hindi</option>
+                <option value="Kannada">Kannada</option>
+                <option value="Kashmiri">Kashmiri</option>
+                <option value="Konkani">Konkani</option>
+                <option value="Maithili">Maithili</option>
+                <option value="Malayalam">Malayalam</option>
+                <option value="Manipuri (Meitei)">Manipuri (Meitei)</option>
+                <option value="Marathi">Marathi</option>
+                <option value="Nepali">Nepali</option>
+                <option value="Odia">Odia</option>
+                <option value="Punjabi">Punjabi</option>
+                <option value="Sanskrit">Sanskrit</option>
+                <option value="Santali">Santali</option>
+                <option value="Sindhi">Sindhi</option>
+                <option value="Tamil">Tamil</option>
+                <option value="Telugu">Telugu</option>
+                <option value="Urdu">Urdu</option>
+            </select>
+        </div>
+
+        <div class="top-utility-item">
+            <i class="fa-regular fa-clock"></i>
+            <span id="liveDateTime">Loading Date & Time...</span>
+        </div>
+    </div>
+
+    <!-- 2. MAIN HEADER (LEFT LOGO + RIGHT NAVBAR) -->
+    <header class="main-header">
+        <div class="header-inner">
+            <a href="https://www.maniebook.online/" class="site-logo">
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi3XWahThyphenhyphen5doQ1qqaB-GiF3xIOXNpRwz6HDLt1etumajsKnw8BIlMdo0bfXteQXOYk-IJdQ9PlaAMKjnERU0LFc3i7fUiO5KIJCCEp9qtZTNk6XfnhRg_eY0NBx1ueWHJ1tkbzT3U58KY96CXsSbCCAZANUlURjLDXnXE8tOXzY41rkC_csOZKZwywBD_e/s851/IMG_6083.jpeg" alt="Mani E-Book Logo">
+            </a>
+
+            <div class="nav-right-group">
+                <button class="mobile-menu-toggle" onclick="toggleMobileNav()" aria-label="Toggle Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <nav>
+                    <ul class="navbar-links" id="navbarLinks">
+                        <li><a href="https://www.maniebook.online/" data-i18n="navHome">Home</a></li>
+                        <li><a href="#featured-book" data-i18n="navFeatured">Featured</a></li>
+                        <li><a href="#videos-section" data-i18n="navVideos">Videos</a></li>
+                        <li><a href="#collections-section" data-i18n="navCollections">Collections</a></li>
+                        <li><a href="#all-books-section" data-i18n="navAllBooks">All Books</a></li>
+                        <li><a href="mailto:maniebook.online@gmail.com" data-i18n="navContact">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- 3. FULL-WIDTH HEADER BANNER -->
+    <section class="full-width-banner scroll-reveal">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi3XWahThyphenhyphen5doQ1qqaB-GiF3xIOXNpRwz6HDLt1etumajsKnw8BIlMdo0bfXteQXOYk-IJdQ9PlaAMKjnERU0LFc3i7fUiO5KIJCCEp9qtZTNk6XfnhRg_eY0NBx1ueWHJ1tkbzT3U58KY96CXsSbCCAZANUlURjLDXnXE8tOXzY41rkC_csOZKZwywBD_e/s851/IMG_6083.jpeg" alt="Mani E-Book Full Width Banner">
+    </section>
+
+    <!-- 4. CENTERED TOP E-BOOKS BUTTON -->
+    <div class="buttons-row-container scroll-reveal">
+        <button class="lib-animated-btn" onclick="openLib()">
+            <i class="fa fa-book"></i> <span data-i18n="topEbooksBtn">TOP E-BOOKS</span>
+        </button>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main class="page-container">
+        <p class="intro-text scroll-reveal" data-i18n="introText">
+            Explore Our Entire Collection Of Mani E-Book Books, Available To You Completely Free Of Charge. Read Anytime, Anywhere, And Enjoy Your Favorite Books Without Any Limitations.
+        </p>
+
+        <!-- 5. FEATURED SECTION ("माँ जब तू थी, तब सब था") -->
+        <section id="featured-book" class="mebook-card scroll-reveal">
+            <div class="mebook-row">
+                <div class="mebook-cover-wrapper">
+                    <div class="book-3d-frame">
+                        <div class="book-3d-inner">
+                            <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi4eNwAMkfWMDb1zM1z12d4pWzJIqGxUOvtLp2-3U8ki9wK4EdHZhK1H8rh8PD-ErMnxZ1fx83atoJ-8eaGeFWmPBYtK0Gd0bOhrnfbGS_iktd8chD_0G0gb_te_66c3v-x0jkn-KLoBKOKmse9TRCbZnBdamong4Wxm9bZtTEO8HqBSdyGNRsmkab_s61j/s16000/CHAPTER%201%20%E2%80%94%20When%20the%20Wind%20First%20Touches%20the%20Heart.jpeg" alt="माँ जब तू थी, तब सब था">
+                            <div class="mebook-most-read" data-i18n="mostReadBadge">MOST READ</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mebook-content">
+                    <div class="mebook-readers">
+                        <span class="mebook-reader-dot"></span>
+                        <span data-i18n="readersBadge">600K+ Readers</span>
+                    </div>
+                    <h2 class="mebook-title book-title" data-i18n="featuredTitle">माँ जब तू थी, तब सब था</h2>
+                    <p class="mebook-description" data-i18n="featuredDesc">
+                        माँ सिर्फ़ एक रिश्ता नहीं होती, वो बच्चे की पूरी दुनिया होती है। एक माँ अपनी खुशियाँ, अपने सपने और अपनी पूरी जिंदगी अपने बच्चों के लिए समर्पित कर देती है, लेकिन बदले में सिर्फ़ थोड़ा सा प्यार और सम्मान चाहती है। यह कहानी हमें सिखाती है कि जब तक माँ हमारे साथ है, तब तक हमें उसकी कदर करनी चाहिए, क्योंकि माँ के जाने के बाद उसकी कमी कभी पूरी नहीं होती।
+                    </p>
+                    <a class="mebook-button" href="https://www.maniebook.online/2026/05/maa-jab-tu-thi-tab-sab-tha.html?m=1">
+                        <span data-i18n="readBookBtn">Read Book</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. VIDEOS SECTION -->
+        <section id="videos-section" class="scroll-reveal">
+            <h2 class="section-heading" data-i18n="videosHeading">VIDEOS</h2>
+            <div class="v-grid">
+                <div class="v-card" onclick="playVid('F3X5Kp1mqU4')">
+                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhLxn6c_Ho34qNWoZjTwn5jWXc2qo-09yCF-EpmykBELY081su7rndskWls98LzYVwavqVuRJ3o-ZAMTeDeVXZpH-E7gaEg6jmjUB1VxjAsmZclsXMm_OU_I5aWWTDVbWjmgspzR8wqcbjIIBDqQNZeUjx-A1nHW7KKwYp5Gc_W9S8BOeRrcbINRddaRImh/s1748/CHAPTER%201%20%E2%80%94%20When%20the%20Wind%20First%20Touches%20the%20Heart.jpeg" alt="Video 1">
+                    <div class="play-btn"><i class="fa-solid fa-play"></i></div>
+                </div>
+                <div class="v-card" onclick="playVid('RmwsE3-DAzo')">
+                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh4kUGF8Mg2sFEy4yIzFtaNwfS4BZstvsqbTvYSSjc7pwBJ35AWuYaC1gggDfgzyV2Bo7dXEPnfaTPldmxtmkL3Z0qokqnz5j_sQj6cdWni-LnBc3wxYDCTssSoqXBm4UjNu5cun6ik-RGt6fhY8sVcvKvlPNPlOoKKwsJYCpuWKdMk2sCwt_1N_VSKduhC/s16000/CHAPTER%201%20%E2%80%94%20When%20the%20Wind%20First%20Touches%20the%20Heart.jpeg" alt="Video 2">
+                    <div class="play-btn"><i class="fa-solid fa-play"></i></div>
+                </div>
+                <div class="v-card" onclick="playVid('ri6YXy4gGEo')">
+                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhFxYZW-ckBylySi1rlqLUBryJhN_RfTBOTYMeICvcmJ4J-sn-LpczN-scYlYZBfkDMUJibK3EkRcF0wOBA02ciwrsAm-F2wihxjWFBkt6CtoJymD8BN8olHQsFc_QiXxQAM67W8lVbusJu85mt6Bkd1JRCakzyPKcmfeBSow8vSPAERwG5gP0XPTttfNKK/s16000/CHAPTER%201%20%E2%80%94%20When%20the%20Wind%20First%20Touches%20the%20Heart.jpeg" alt="Video 3">
+                    <div class="play-btn"><i class="fa-solid fa-play"></i></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. BOOKS COLLECTIONS SLIDER -->
+        <section id="collections-section" class="bookslider-container scroll-reveal">
+            <h2 class="section-heading" data-i18n="collectionsHeading">BOOKS COLLECTIONS</h2>
+            <div class="bookslider-track" id="bookslider-track"></div>
+        </section>
+
+        <!-- 8. SHINE BANNER -->
+        <section class="slider-container scroll-reveal">
+            <div class="slide-item">
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjKaWTEqJx5w2Q0Qm3Rsu3B2Kq1YS1t7XNb2nbJtlfYm3eZ3gQ52ZpZFlXfwfst8I-AZB-7WfnMOr0mw9fSu8RS6jTPpeJrr0tXAV7w__2Ugpj6OEUC6qWSvBPjNgW6oFpBeDNRXCtKmS_mGktKjT3IEfZcMpday66CJ6zJuTdJc7L9ZBzAhs-p3dyzz1el/s1600/Untitled%20design.jpeg" alt="Promo Banner">
+                <span class="shine"></span>
+            </div>
+        </section>
+
+        <!-- 9. EXPLORE ALL BOOKS GRID -->
+        <section id="all-books-section" class="scroll-reveal">
+            <h2 class="section-heading" style="margin-bottom: 4px;" data-i18n="allBooksHeading">EXPLORE ALL BOOKS</h2>
+            <p style="color: #64748b; margin-bottom: 14px;" data-i18n="allBooksSub">You Can Explore All The Available Books Here Easily.</p>
+            <div class="book-grid" id="allBooksGrid"></div>
+        </section>
+
+        <!-- 10. TOTAL VISITORS SECTION (ABOVE FOOTER) -->
+        <section id="total-visitors-section" class="visitor-section scroll-reveal">
+            <div class="visitor-label" data-i18n="totalVisitorsLabel">TOTAL VISITORS</div>
+            <div class="visitor-count" id="visitorCounterDisplay">0</div>
+        </section>
+    </main>
+
+    <!-- 11. CENTER RED FOOTER WITH WHITE TEXT -->
+    <footer class="site-footer scroll-reveal">
+        <p data-i18n="footerCopy">&copy; 2026 Mani E-Book. All Rights Reserved.</p>
+        <p data-i18n="footerTagline">Read Free Books Anytime, Anywhere | Contact: maniebook.online@gmail.com</p>
+    </footer>
+
+    <!-- 12. 6-SECOND BOTTOM-MID CONSENT BANNER -->
+    <div class="consent-banner" id="consentBox">
+        <p class="consent-text" id="consentText" data-i18n="consentMessage">
+            We use cookies and preferences to improve your reading experience on Mani E-Book. Please choose an option below.
+        </p>
+        <div class="consent-actions">
+            <button type="button" class="consent-btn btn-accept" onclick="handleConsentAction('accepted')" data-i18n="btnAcceptAll">Accept All</button>
+            <button type="button" class="consent-btn btn-reject" onclick="handleConsentAction('rejected')" data-i18n="btnRejectAll">Reject All</button>
+            <button type="button" class="consent-btn btn-skip" onclick="handleConsentAction('skipped')" data-i18n="btnSkip">Skip</button>
+        </div>
+    </div>
+
+    <!-- ================= POPUPS & FLOATING WIDGETS ================= -->
+    <div class="popup-overlay" id="autoPopup">
+        <div class="popup-content">
+            <button class="close-btn" id="closePopupBtn">&times;</button>
+            <a href="https://www.maniebook.online/2026/11/blog-post.html" target="_blank">
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi5zjlvmy6grHWv3y1Vkc9fOD9w09z42cvczDaDcf7udIxM-PWQMH0WJLa39Tu-Y7YUIzh143c9MdvkdfHbrNKSc2xeFH6O6x1QZKFBIuKE3PVhH4KGX45BxQEOIZSNPPmq0xtF84hKjJEaTRG4vWbqKPqEchexZpEvEkHzVJg_-z0A-jLvYFlNQCKQShH8/s1600/Copy%20of%20SGMC%20NEW%20(7).jpg" alt="Offer Banner">
+            </a>
+        </div>
+    </div>
+
+    <div class="lib-overlay" id="libOverlay">
+        <div class="lib-popup">
+            <span class="lib-close" onclick="closeLib()">&times;</span>
+            <div id="libMain">
+                <h3 style="margin-bottom: 12px; color: #2563eb;" data-i18n="top3Title">Top 3 E-Books</h3>
+                <div class="lib-item">
+                    <div class="lib-img-box"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi4eNwAMkfWMDb1zM1z12d4pWzJIqGxUOvtLp2-3U8ki9wK4EdHZhK1H8rh8PD-ErMnxZ1fx83atoJ-8eaGeFWmPBYtK0Gd0bOhrnfbGS_iktd8chD_0G0gb_te_66c3v-x0jkn-KLoBKOKmse9TRCbZnBdamong4Wxm9bZtTEO8HqBSdyGNRsmkab_s61j/s16000/CHAPTER%201%20%E2%80%94%20When%20the%20Wind%20First%20Touches%20the%20Heart.jpeg" alt="Book 1"></div>
+                    <div class="lib-title book-title">माँ जब तू थी, तब सब था</div>
+                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgS2CkYF1aNzy3gjZ2o9Y2zFg_P6brsmf7zQ1VIrSXIziJ94544FGUPIGUfcn1M2Kph420Oqvi_tNDgZJQPcucmtKAjXlaCZV0rBEwfcAC3c5e1oUn5JstmvKltNZxBarD01GCsZoUKSEXJQXu5E7tGyExUZKgD0fecCSxvAC8H9gETz3Wd0mr1BqJHi7jP/s160/TRENDING.gif" class="lib-read-btn" onclick="startLoading('https://www.maniebook.online/2026/05/maa-jab-tu-thi-tab-sab-tha.html?m=1')">
+                </div>
+                <div class="lib-item">
+                    <div class="lib-img-box"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh4kUGF8Mg2sFEy4yIzFtaNwfS4BZstvsqbTvYSSjc7pwBJ35AWuYaC1gggDfgzyV2Bo7dXEPnfaTPldmxtmkL3Z0qokqnz5j_sQj6cdWni-LnBc3wxYDCTssSoqXBm4UjNu5cun6ik-RGt6fhY8sVcvKvlPNPlOoKKwsJYCpuWKdMk2sCwt_1N_VSKduhC/s16000/CHAPTER%201%20%E2%80%94%20When%20the%20Wind%20First%20Touches%20the%20Heart.jpeg" alt="Book 2"></div>
+                    <div class="lib-title book-title">Courtroom 302</div>
+                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgS2CkYF1aNzy3gjZ2o9Y2zFg_P6brsmf7zQ1VIrSXIziJ94544FGUPIGUfcn1M2Kph420Oqvi_tNDgZJQPcucmtKAjXlaCZV0rBEwfcAC3c5e1oUn5JstmvKltNZxBarD01GCsZoUKSEXJQXu5E7tGyExUZKgD0fecCSxvAC8H9gETz3Wd0mr1BqJHi7jP/s160/TRENDING.gif" class="lib-read-btn" onclick="startLoading('https://www.maniebook.online/2026/03/courtroom-302.html?m=1')">
+                </div>
+                <div class="lib-item">
+                    <div class="lib-img-box"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhFxYZW-ckBylySi1rlqLUBryJhN_RfTBOTYMeICvcmJ4J-sn-LpczN-scYlYZBfkDMUJibK3EkRcF0wOBA02ciwrsAm-F2wihxjWFBkt6CtoJymD8BN8olHQsFc_QiXxQAM67W8lVbusJu85mt6Bkd1JRCakzyPKcmfeBSow8vSPAERwG5gP0XPTttfNKK/s16000/CHAPTER%201%20%E2%80%94%20When%20the%20Wind%20First%20Touches%20the%20Heart.jpeg" alt="Book 3"></div>
+                    <div class="lib-title book-title">शहर सो रहा था</div>
+                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgS2CkYF1aNzy3gjZ2o9Y2zFg_P6brsmf7zQ1VIrSXIziJ94544FGUPIGUfcn1M2Kph420Oqvi_tNDgZJQPcucmtKAjXlaCZV0rBEwfcAC3c5e1oUn5JstmvKltNZxBarD01GCsZoUKSEXJQXu5E7tGyExUZKgD0fecCSxvAC8H9gETz3Wd0mr1BqJHi7jP/s160/TRENDING.gif" class="lib-read-btn" onclick="startLoading('https://www.maniebook.online/2026/04/sahar-soraha-tha.html?m=1')">
+                </div>
+            </div>
+            <div id="libLoader" style="display:none; padding: 20px;">
+                <img src="https://media2.giphy.com/media/v1.Y2lkPTZjMDliOTUyN291NmVsZnE0d2N5ZG82cXlyeWE0bGxpMXZmZW5tcW9kYXN4aDFwbCZlcD12MV9zdGlja2Vyc19zZWFyY2gmY3Q9cw/VfK8uwEgsWawGtsSKO/giphy.gif" style="width:110px; margin:0 auto;">
+                <p style="font-weight:bold; margin-top:10px;" data-i18n="openingBook">Opening Your Book...</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="vPop" class="pop" onclick="closeVid()">
+        <div class="pop-in" onclick="event.stopPropagation()">
+            <span class="cls" onclick="closeVid()">&times;</span>
+            <iframe id="vFrame" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+        </div>
+    </div>
+
+    <div id="whats-new-container">
+        <div class="wn-trigger-btn" onclick="toggleWhatsNew()" data-i18n="whatsNew">What's New</div>
+        <div class="wn-image-panel">
+            <a href="https://www.maniebook.online/2026/11/blog-post.html" target="_blank">
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi5zjlvmy6grHWv3y1Vkc9fOD9w09z42cvczDaDcf7udIxM-PWQMH0WJLa39Tu-Y7YUIzh143c9MdvkdfHbrNKSc2xeFH6O6x1QZKFBIuKE3PVhH4KGX45BxQEOIZSNPPmq0xtF84hKjJEaTRG4vWbqKPqEchexZpEvEkHzVJg_-z0A-jLvYFlNQCKQShH8/s1600/Copy%20of%20SGMC%20NEW%20(7).jpg" alt="Update">
+            </a>
+        </div>
+    </div>
+
+    <a href="mailto:maniebook.online@gmail.com?subject=I want enquiry regarding upload books" target="_blank" class="feedback-btn" data-i18n="enquiryBtn">ENQUIRY</a>
+
+    <a href="https://whatsapp.com/channel/0029Vb7rRKgG8l5N2QMMpu1e" target="_blank" id="custom-floating-wa" title="WhatsApp">
+        <svg viewBox="0 0 32 32"><path d="M16.002 2.001a14 14 0 0 0-11.83 21.493l-1.928 5.72 5.867-1.895A13.943 13.943 0 0 0 16.002 30a14 14 0 0 0 0-28zm0 25.666c-2.312 0-4.577-.6-6.564-1.74l-.472-.27-3.418 1.104 1.127-3.334-.3-.48a11.666 11.666 0 1 1 9.627 4.72z"/><path d="M22.565 18.066c-.36-.18-2.128-1.05-2.457-1.17-.33-.12-.57-.18-.81.18s-.93 1.17-1.14 1.41c-.21.24-.42.27-.78.09-.36-.18-1.518-.56-2.893-1.787-1.07-1.02-1.79-2.28-2-2.64-.21-.36-.02-.555.16-.735.162-.162.36-.42.54-.63.18-.21.24-.36.36-.6.12-.24.06-.45-.03-.63-.09-.18-.81-1.95-1.11-2.67-.291-.703-.586-.608-.81-.618l-.69-.015c-.24 0-.63.09-.96.45s-1.26 1.23-1.26 3 1.29 3.48 1.47 3.72c.18.24 2.536 3.87 6.145 5.43.86.37 1.53.59 2.052.756.86.273 1.644.234 2.263.142.693-.103 2.128-.87 2.428-1.71.3-.84.3-1.56.21-1.71-.09-.15-.33-.24-.69-.42z"/></svg>
+    </a>
+
+    <script>
+        /* ================= CONFIGURABLE TOTAL VISITORS ================= */
+        const TOTAL_VISITORS = 100000;
+
+        /* ================= LIVE DATE & TIME ================= */
+        function updateLiveClock() {
+            const now = new Date();
+            document.getElementById('liveDateTime').textContent = now.toLocaleString('en-IN', {
+                weekday: 'short',
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: true
+            });
+        }
+        setInterval(updateLiveClock, 1000);
+        updateLiveClock();
+
+        /* ================= ONE-BY-ONE SCROLL ANIMATION ================= */
+        document.addEventListener('DOMContentLoaded', () => {
+            const revealItems = Array.from(document.querySelectorAll('.scroll-reveal'));
+            let queue = [];
+            let isProcessing = false;
+
+            function flushQueue() {
+                if (isProcessing || queue.length === 0) return;
+                isProcessing = true;
+                const el = queue.shift();
+                el.classList.add('is-visible');
+                setTimeout(() => {
+                    isProcessing = false;
+                    flushQueue();
+                }, 180);
+            }
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        if (!entry.target.classList.contains('is-visible') && !queue.includes(entry.target)) {
+                            queue.push(entry.target);
+                            flushQueue();
+                        }
+                        if (entry.target.id === 'total-visitors-section' && !entry.target.dataset.counted) {
+                            entry.target.dataset.counted = 'true';
+                            animateVisitorCounter(TOTAL_VISITORS);
+                        }
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            revealItems.forEach(item => observer.observe(item));
+
+            setTimeout(() => {
+                const box = document.getElementById('consentBox');
+                if (box) {
+                    box.style.display = 'block';
+                    requestAnimationFrame(() => box.classList.add('show'));
+                }
+            }, 6000);
+        });
+
+        function animateVisitorCounter(target) {
+            const display = document.getElementById('visitorCounterDisplay');
+            const duration = 1200;
+            const startTime = performance.now();
+
+            function step(now) {
+                const progress = Math.min((now - startTime) / duration, 1);
+                const current = Math.floor(progress * target);
+                display.textContent = current.toLocaleString('en-IN');
+                if (progress < 1) {
+                    requestAnimationFrame(step);
+                } else {
+                    display.textContent = target.toLocaleString('en-IN');
+                }
+            }
+            requestAnimationFrame(step);
+        }
+
+        function handleConsentAction(choice) {
+            const box = document.getElementById('consentBox');
+            box.classList.remove('show');
+            setTimeout(() => {
+                box.style.display = 'none';
+            }, 350);
+            console.log('Consent choice:', choice);
+        }
+
+        /* ================= TRANSLATION DICTIONARY (DROPDOWN OPTIONS UNTOUCHED) ================= */
+        const translations = {
+            Hindi: {
+                langLabel: "भाषा:",
+                navHome: "होम",
+                navFeatured: "विशेष",
+                navVideos: "वीडियो",
+                navCollections: "संग्रह",
+                navAllBooks: "सभी किताबें",
+                navContact: "संपर्क",
+                topEbooksBtn: "टॉप ई-बुक्स",
+                introText: "मणि ई-बुक की पूरी किताबों का संग्रह देखें, जो आपके लिए बिल्कुल मुफ्त उपलब्ध है। कभी भी, कहीं भी पढ़ें और बिना किसी सीमा के अपनी पसंदीदा किताबों का आनंद लें।",
+                mostReadBadge: "सबसे अधिक पढ़ी गई",
+                readersBadge: "600K+ पाठक",
+                featuredTitle: "माँ जब तू थी, तब सब था",
+                featuredDesc: "माँ सिर्फ़ एक रिश्ता नहीं होती, वो बच्चे की पूरी दुनिया होती है। एक माँ अपनी खुशियाँ, अपने सपने और अपनी पूरी जिंदगी अपने बच्चों के लिए समर्पित कर देती है, लेकिन बदले में सिर्फ़ थोड़ा सा प्यार और सम्मान चाहती है। यह कहानी हमें सिखाती है कि जब तक माँ हमारे साथ है, तब तक हमें उसकी कदर करनी चाहिए।",
+                readBookBtn: "किताब पढ़ें",
+                videosHeading: "वीडियो",
+                collectionsHeading: "किताबों का संग्रह",
+                allBooksHeading: "सभी किताबें देखें",
+                allBooksSub: "यहाँ उपलब्ध सभी किताबों को आसानी से देखें।",
+                totalVisitorsLabel: "कुल विज़िटर्स",
+                footerCopy: "© 2026 मणि ई-बुक। सर्वाधिकार सुरक्षित।",
+                footerTagline: "कभी भी, कहीं भी मुफ्त किताबें पढ़ें | संपर्क: maniebook.online@gmail.com",
+                consentMessage: "मणि ई-बुक पर आपके पढ़ने के अनुभव को बेहतर बनाने के लिए हम कुकीज़ और प्राथमिकताओं का उपयोग करते हैं। कृपया नीचे विकल्प चुनें।",
+                btnAcceptAll: "सभी स्वीकार करें",
+                btnRejectAll: "सभी अस्वीकार करें",
+                btnSkip: "छोड़ें",
+                top3Title: "शीर्ष 3 ई-बुक्स",
+                openingBook: "आपकी किताब खुल रही है...",
+                whatsNew: "नया क्या है",
+                enquiryBtn: "पूछताछ"
+            },
+            English: {
+                langLabel: "Language:",
+                navHome: "Home",
+                navFeatured: "Featured",
+                navVideos: "Videos",
+                navCollections: "Collections",
+                navAllBooks: "All Books",
+                navContact: "Contact",
+                topEbooksBtn: "TOP E-BOOKS",
+                introText: "Explore Our Entire Collection Of Mani E-Book Books, Available To You Completely Free Of Charge. Read Anytime, Anywhere, And Enjoy Your Favorite Books Without Any Limitations.",
+                mostReadBadge: "MOST READ",
+                readersBadge: "600K+ Readers",
+                featuredTitle: "माँ जब तू थी, तब सब था",
+                featuredDesc: "A mother is not just a relationship, she is a child's whole world. A mother dedicates her happiness, dreams, and entire life to her children, asking only for a little love and respect in return.",
+                readBookBtn: "Read Book",
+                videosHeading: "VIDEOS",
+                collectionsHeading: "BOOKS COLLECTIONS",
+                allBooksHeading: "EXPLORE ALL BOOKS",
+                allBooksSub: "You Can Explore All The Available Books Here Easily.",
+                totalVisitorsLabel: "TOTAL VISITORS",
+                footerCopy: "© 2026 Mani E-Book. All Rights Reserved.",
+                footerTagline: "Read Free Books Anytime, Anywhere | Contact: maniebook.online@gmail.com",
+                consentMessage: "We use cookies and preferences to improve your reading experience on Mani E-Book. Please choose an option below.",
+                btnAcceptAll: "Accept All",
+                btnRejectAll: "Reject All",
+                btnSkip: "Skip",
+                top3Title: "Top 3 E-Books",
+                openingBook: "Opening Your Book...",
+                whatsNew: "What's New",
+                enquiryBtn: "ENQUIRY"
+            }
+        };
+
+        const langCodeMap = {
+            "English": "en",
+            "Assamese": "as",
+            "Bengali (Bangla)": "bn",
+            "Bodo": "hi",
+            "Dogri": "doi",
+            "Gujarati": "gu",
+            "Hindi": "hi",
+            "Kannada": "kn",
+            "Kashmiri": "ks",
+            "Konkani": "gom",
+            "Maithili": "mai",
+            "Malayalam": "ml",
+            "Manipuri (Meitei)": "mni-Mtei",
+            "Marathi": "mr",
+            "Nepali": "ne",
+            "Odia": "or",
+            "Punjabi": "pa",
+            "Sanskrit": "sa",
+            "Santali": "sat",
+            "Sindhi": "sd",
+            "Tamil": "ta",
+            "Telugu": "te",
+            "Urdu": "ur"
+        };
+
+        async function translateTextApi(text, targetLang) {
+            try {
+                const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${encodeURIComponent(targetLang)}&dt=t&q=${encodeURIComponent(text)}`;
+                const res = await fetch(url);
+                const data = await res.json();
+                if (Array.isArray(data) && Array.isArray(data[0])) {
+                    return data[0].map(part => part[0]).join('');
+                }
+            } catch (err) {
+                console.warn('Translation fallback:', err);
+            }
+            return text;
+        }
+
+        async function applyLanguageTranslation(selectedLang) {
+            if (!selectedLang) return;
+
+            const dict = translations[selectedLang] || translations.English;
+            const elements = document.querySelectorAll('[data-i18n]');
+
+            if (translations[selectedLang]) {
+                elements.forEach(el => {
+                    const key = el.getAttribute('data-i18n');
+                    if (dict[key]) el.textContent = dict[key];
+                });
+                document.getElementById('langLabel').textContent = dict.langLabel;
+                return;
+            }
+
+            const targetCode = langCodeMap[selectedLang] || 'hi';
+            for (const el of elements) {
+                if (el.closest('#languageSelector')) continue;
+                const sourceText = el.getAttribute('data-source-en') || el.textContent.trim();
+                if (!el.getAttribute('data-source-en')) {
+                    el.setAttribute('data-source-en', el.textContent.trim());
+                }
+                el.textContent = await translateTextApi(sourceText, targetCode);
+            }
+        }
+
+        function toggleMobileNav() {
+            document.getElementById('navbarLinks').classList.toggle('open');
+        }
+
+        /* ================= BOOKS DATA & RENDERING ================= */
+        const allBooksData = [
+            { title: "खून के आँसू और काँच का महल", author: "By अनन्या श्रीवास्तव", url: "https://www.maniebook.online/2026/11/blog-post.html", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjNr5383ulUBhDpqRe_LAgxXpgpsrvOD2XsC2kS3RwwnTREI0f_fuKrWhyeuuUpcs1DSUCY5M011NMAd_NojYjN0DzSJq7OoXJ86FncYv_Y197UlPd-sku6ltVrQEbZh49DVr6gD4WkkdXnFaEcnF1muxKbi66akjcVwnh1arjkX-jJBGPs8XECLkAkkpH5/s1748/CHAPTER%201%20%E2%80%94%20When%20the%20Wind%20First%20Touches%20the%20Heart.jpeg", badge: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhbtew7HAz5H8e9S-7Ej0BswdkYdx_8D0JcGuiDwtreTFK_XVmUNuCEmwJj6pa_jBqDwXY4bccwE-X6fEQwB2mhph2JhB93eslljtqmmUaKS77h6WzstNN0r-q9Ip5Bq_Q8jikp7Vafx4AjmS7oBSZjktEjSnKBoxSoY8jqYwZFWoolfP6rdvi7jRkfZF4Q/s16000/NEW%20BOOK%20.gif" },
+            { title: "अभेद्य: अमेज़न का कांच घर", author: "By विशाल सोलंकी", url: "https://www.maniebook.online/2026/09/blog-post.html", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgo794bq3uv-iDAkti0-vDOZKxk2qH0hljeTnYNxt6WjiZ3ybuUlRAmrNaJlAvF11wWvH7RC3DX9eXbbamsKklvW4_sHlzylWBYdOjSYv49dkcTBqe7BKORO9lOjhMeu1kq3bL6g65-lneuDR2O5vfdf7btwq2iPlBDTwFCiLDMvJgSdLcTg2Jk_MdRhQLr/s1600/91cde9d1-149f-485e-9cd7-5306b84cd4f4.jpg" },
+            { title: "Courtroom 302 (II)", author: "By Manish Chaudhary", url: "https://www.maniebook.online/2026/08/courtroom-302-final-verdict.html?m=1", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjFM0HidE-LVJmERpe8__VMimxk9GpOYUYGRrD3sLr1yD1HnVGqCJ1yQI22cuo5DaLqA-GiVWk3uuggBr7KyUXmshSJ0SjRL6nwgZEvIP9KzYtsojTTV4HatGJBohFwK0LWoeIkajvEH8VW7EQCr2jf8gzWSZyEj1IWwtwEOXWlyHI8LYm4e-BGq5X-U8ib/s1748/CHAPTER%201%20—%20When%20the%20Wind%20First%20Touches%20the%20Heart.jpeg" },
+            { title: "बो बचपन", author: "By विक्रम पवार", url: "https://www.maniebook.online/2026/06/blog-post.html?m=1", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg3hphACv-e8uxehBy4MtEw_NHli4UvTiJh30aiQ_SrA9z5d130iFcCoJ6mRwrbTM71BJY3nU-Z4MltTyoaPGT-M6Bp3Fs5KxZvFE2ivu-ssTI75Vs0gA6svBRoj_DTMyx9IqhScBQa0Q-ra2z26ZymR2llqd8uet3voUdppbMHTWSIcGFusNgHltmiYWaw/s1748/CHAPTER%201%20%E2%80%94%20When%20the%20Wind%20First%20Touches%20the%20Heart.png" },
+            { title: "माँ जब तू थी, तब सब था", author: "By विद्या शर्मा", url: "https://www.maniebook.online/2026/05/maa-jab-tu-thi-tab-sab-tha.html?m=1", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi4eNwAMkfWMDb1zM1z12d4pWzJIqGxUOvtLp2-3U8ki9wK4EdHZhK1H8rh8PD-ErMnxZ1fx83atoJ-8eaGeFWmPBYtK0Gd0bOhrnfbGS_iktd8chD_0G0gb_te_66c3v-x0jkn-KLoBKOKmse9TRCbZnBdamong4Wxm9bZtTEO8HqBSdyGNRsmkab_s61j/s1748/CHAPTER%201%20%E2%80%94%20When%20the%20Wind%20First%20Touches%20the%20Heart.jpeg", badge: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhw6hAfBHnfTTDE0sLKZl0SHXpHKmVibY2hij-nUBURmqVKnxgY_44vzpHb48FPsSGU9IVSJMS8AaKEtMfQuqQCpZo_lXVHKPxbRSIS3G9s-W61BAAYgQH2h51LlilQLoFyHk-WQhUKoIIPLl1eaMGN_-T7eRPo2vMWrG5UHcDurl0ecno0gSB3UQv9xWxB/s160/TOP%203.gif" },
+            { title: "शहर सो रहा था", author: "By Yamini Pandey", url: "https://www.maniebook.online/2026/04/sahar-soraha-tha.html?m=1", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEilsckGjT9DsgZPnYdhF2eE41MsI_cHNWETI8KXsMqQCC3sySnDhXXKOvMoCoyp1fdLfuT5lAuADYZGW_sm7Rr3nMJBxwFre-YAiuMIQHb7iIQSJ-Q4avN9ZMfs_4VrHHpZTd37f365jDGPO7cgYBLQZw0XL_xW0QyC3pH6j6jaMsrDttgvl5-PgraZh_sC/s1748/CHAPTER%201%20%E2%80%94%20When%20the%20Wind%20First%20Touches%20the%20Heart.jpeg", badge: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhw6hAfBHnfTTDE0sLKZl0SHXpHKmVibY2hij-nUBURmqVKnxgY_44vzpHb48FPsSGU9IVSJMS8AaKEtMfQuqQCpZo_lXVHKPxbRSIS3G9s-W61BAAYgQH2h51LlilQLoFyHk-WQhUKoIIPLl1eaMGN_-T7eRPo2vMWrG5UHcDurl0ecno0gSB3UQv9xWxB/s160/TOP%203.gif" },
+            { title: "खामोशी का बोज", author: "By Pratibha Saraswat", url: "https://www.maniebook.online/2026/04/khaamoshi-ka-bojh.html?m=1", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhLxn6c_Ho34qNWoZjTwn5jWXc2qo-09yCF-EpmykBELY081su7rndskWls98LzYVwavqVuRJ3o-ZAMTeDeVXZpH-E7gaEg6jmjUB1VxjAsmZclsXMm_OU_I5aWWTDVbWjmgspzR8wqcbjIIBDqQNZeUjx-A1nHW7KKwYp5Gc_W9S8BOeRrcbINRddaRImh/s1748/CHAPTER%201%20%E2%80%94%20When%20the%20Wind%20First%20Touches%20the%20Heart.jpeg" },
+            { title: "कल की साज़िश", author: "By Dr. Ram Mohan Singh", url: "https://www.maniebook.online/2026/04/blog-post_11.html?m=1", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhEsnDW4KnzW6YLYZwFirjqu3I7dM17grjhrshTHdsKb6JJXlCOuAVLVJoHoQZuv645HsLAFS02lTrtNcqaWI_VgERSVNfi_fBZ0T7Ap8QLNd0l0zTkUyf6edZr8CZJrWt2TfIoY4rBovxv4V1x-xR_ak0N4jfKOEPE58wL-RrVkUHVXEs-vnRjPeagxVcP/s1748/CHAPTER%201%20%E2%80%94%20When%20the%20Wind%20First%20Touches%20the%20Heart.jpeg" },
+            { title: "क्यो करते है हम पूजा?", author: "By Mahima Srivastav", url: "https://www.maniebook.online/2026/04/blog-post.html?m=1", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjaKovyz9UYkQ3xzLE7U8MIuq2btLseD1aXQwOeoKG9VRCQNazWuFZ0ics0M2shNO8W2CHnlPzE9FEemKRoaeSegj6JT7RZLM8fFqNpmJpppbw8KYvl_BGkSacZvlJ12PJD1lOG-08u1CkzxoeVuvfuX9a_fkqrATRWiekkNKbyhPh46bOKY7TPfu2GUFHK/s1748/CHAPTER%201%20%E2%80%94%20When%20the%20Wind%20First%20Touches%20the%20Heart.jpeg" },
+            { title: "COURTROOM 302", author: "By Manish Chaudhary", url: "https://www.maniebook.online/2026/03/courtroom-302.html?m=1", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh4kUGF8Mg2sFEy4yIzFtaNwfS4BZstvsqbTvYSSjc7pwBJ35AWuYaC1gggDfgzyV2Bo7dXEPnfaTPldmxtmkL3Z0qokqnz5j_sQj6cdWni-LnBc3wxYDCTssSoqXBm4UjNu5cun6ik-RGt6fhY8sVcvKvlPNPlOoKKwsJYCpuWKdMk2sCwt_1N_VSKduhC/s16000/CHAPTER%201%20%E2%80%94%20When%20the%20Wind%20First%20Touches%20the%20Heart.jpeg", badge: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhw6hAfBHnfTTDE0sLKZl0SHXpHKmVibY2hij-nUBURmqVKnxgY_44vzpHb48FPsSGU9IVSJMS8AaKEtMfQuqQCpZo_lXVHKPxbRSIS3G9s-W61BAAYgQH2h51LlilQLoFyHk-WQhUKoIIPLl1eaMGN_-T7eRPo2vMWrG5UHcDurl0ecno0gSB3UQv9xWxB/s160/TOP%203.gif" },
+            { title: "Still I Rise Again", author: "By Neelam Singh", url: "https://www.maniebook.online/2026/03/still-i-rise-again.html", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgmlLBWl_4wWe0eGbNM_HX2q_2LFUMNdL5dLg7WiZPKhyDYaVeA6ix0FLVRsDeB7wIpezrDmkVLGti1ukplFHMwCyTDRSq0a7kPYa-PZxyF6zaxY-csZ30obiJ680Z4CCgVId2RtWCAiKeStxfqE4ES16xQGUX8C5xIIFJtMcIpPMcAVWs1USagy_YLnNwW/s16000/CHAPTER%201%20%E2%80%94%20When%20the%20Wind%20First%20Touches%20the%20Heart.jpeg" },
+            { title: "इश्क़ अधूरा सा", author: "By रचना चौधरी", url: "https://www.maniebook.online/2026/03/blog-post_25.html?m=1", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEig7m10kdXu-whz5BrLid5_xK6q5U0KYfhcyWcM7T-YOUW4__jDx2X6vQkxxrFZtOYCZj3t7zGVIB-XSIm-ykZX9jV-mLx962A9L3faYpFWdCgCwjVRrwPjcIvtxKkCB4YjIRR6BS7MX66wKNMwikPADxiVXien1XH7vK55_dnDIxg7H2MUerHBUdtefE13/s16000/CHAPTER%201%20%E2%80%94%20When%20the%20Wind%20First%20Touches%20the%20Heart.png" },
+            { title: "बदलती दुनिया, बदलते हम", author: "By अरविंद शिदें", url: "https://www.maniebook.online/2026/03/blog-post.html?m=1", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiIujDZG088MOVFt2gjpGityYVR4HDBrPVxFCX06XctN6aEU1VqCuJyg6zVI-XmThVpOkQwC12Tosf_m3QECus1ZDx8XIodr30m4EsYsUq7FVCS_4DaxjZEuEKH4tDKYvAeYx-tqrUKpLEddvr_rWhsuDRGeOlu-9HhyphenhyphenwOJetge_lhI2jnoTkQkMhEGuhQF/s1748/CHAPTER%201%20%E2%80%94%20When%20the%20Wind%20First%20Touches%20the%20Heart.jpeg" },
+            { title: "Think Like A Thinker", author: "By Manish Chaudhary", url: "https://www.maniebook.online/2026/03/think-like-thinker.html", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgbTG4o4HaUFd4Rh9sXMCHTYKKhvY4exlxqoevvRiVYJmZti7q_ChsrF40jganvZ_TLAlMqXenulioO4HwMlhM3iF1ZrPBXNfv-vgAwI2rZCNJNrYoL9tvLe8NeAe5Fj9VpjF4Nu8glkAeWnIExNk2C6rVkiVd0yZwHApFmBJZ6uM4uGdwIr2-ZqKb2brZP/s1748/CHAPTER%201%20%E2%80%94%20When%20the%20Wind%20First%20Touches%20the%20Heart.jpeg" },
+            { title: "आईने से आगे", author: "By अनुजा गुप्ता", url: "https://www.maniebook.online/2026/02/maniebookhindi.html", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiYOsK1lCRVzmM0YVKdROuEEbMqB9DygHRxrz2bGGeSsqX6Jo3Yc7WdX2K7QHOX3Vvr2BZkjmYk3dLu9-HRDxAyYFvUdcbUQmYTTmJHBgU6kXex9R4oXzhYX3BFy4aYYnpQuxd-ZbfRj0jXLcUgiCV-GTmryHzOQE5ROVVhoe2UjoTodjbGy1H8eEZg6bkl/s16000/CHAPTER%201%20%E2%80%94%20When%20the%20Wind%20First%20Touches%20the%20Heart.jpeg" },
+            { title: "भगवान और मनुष्य", author: "By योगेश सारस्वत", url: "https://www.maniebook.online/2026/02/blog-post.html?m=1", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg8kbhxLRR96nCHnYB5DS9HKnzCjs8rbEk9LVgQzll6A0dOtqIFpJMMqMpCqUodUWSOszca3sR2-IaWYiQwbNMDjtqbM_ZnMQb3J4s1zRgwla_F56zM_XF_IBwCO99NREYSKBtMROSMKz2PalTb5vNN233sCRKSiftH68lwDWie4kriF37GsVMM3LjGDCgC/s1748/CHAPTER%201%20%E2%80%94%20When%20the%20Wind%20First%20Touches%20the%20Heart.jpeg" },
+            { title: "Thinking Machines", author: "By Anurag K Reddy", url: "https://www.maniebook.online/2026/01/thinking-machines.html?m=1", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhbKeDfujxGJ_ytuM_wOk75J5tgGwcznTy8D7UwnR6cHX7HEFp0BOBh1pomOG_vXRZXokdRVCHHEGFB1spQU4cwGtGU-1A7ZEbldAmS9NQeFviHcJPPYlIn1WKOjgzmmhGd9VsaQVsGQS-oQfQPoUZ9QhbGrKgEogkUrbqGNz8xbTWOO4_xOcJ38Rl_oG0p/s16000/CHAPTER%201%20%E2%80%94%20When%20the%20Wind%20First%20Touches%20the%20Heart.jpeg" },
+            { title: "When Love Stayed…", author: "By Neelam Singh", url: "https://www.maniebook.online/2026/01/when-love-stayed-till-end.html?m=1", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhJkUsWNmR9x4YGieTaD1be7w5dEURkNv-CeVkUip95HXLd3LDj01Hn6dtfP5LfHzWQ8V9K968EwcGiqYqfRcXbF58SmoSMfwsFJuprrGWxZsGRtinITwI6zL0OJ_-IuiT6-0yKYvOGo5E4A-uN447_PvIPVtE7y2ubqyhMM7MNtg-DATHWSyGg2jyrK6oR/s16000/F38677D8-9B1F-4FC5-81BB-6A5D4BB27A78.png" },
+            { title: "She Has Returned…", author: "By Pankaj Kumar", url: "https://www.maniebook.online/2026/01/she-has-returned.html?m=1", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhMVVVuy0z93xEXSI-wPQHCyUu7wGVc48e7lHaGraFmAE_Zm9YVP6ABgWzu0OnZXPcHuaCOa5wlGo3nQrsIaYCmR1MP26xbJELE6NEyirGQ1cZaKRNZ8WtFirpu2HTa0kcpAkDVlONISe-C7voNV8Uw9geEg90DFlemDIi2VmO6mRCqvxrFD1RfUmxkAgUd/s1748/CHAPTER%201%20%E2%80%94%20When%20the%20Wind%20First%20Touches%20the%20Heart.jpeg" },
+            { title: "रिश्तेदार ख़बरदार", author: "By श्रुति तोमर", url: "https://www.maniebook.online/2026/01/blog-post_17.html?m=1", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiBZfLJxIaoSKv5D1IMXIE2QTwvlo-SiibZn7Q0anm4KnAQ2Qmm1qPc0Fxpo8Ct5X5t8-mhnbbdeyro1OEQ-L_Wj_MzMEaw6IU-zEsBoYMnZDa3ys1wGVNmyxKyT97qVEfaKVnZtJd16Uuc58P7aFN7yfrXGcYdjUgUhXh6UBGSFoxwn_TXW1ELJ3ErBq0H/s16000/CHAPTER%201%20%E2%80%94%20When%20the%20Wind%20First%20Touches%20the%20Heart.jpeg" },
+            { title: "दो रास्ते", author: "By उन्नति शर्मा", url: "https://www.maniebook.online/2026/01/blog-post_79.html?m=1", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEizpMlugCOtwNBMUHxdft72zVoLiH7gBEbaQ2iJOyDW5RxtEnc5GDkgP81Kcb1X5eaQZRzeUIw1ZZD0iUdxh4I3LCCx3WCipUqBcm1xnjI6LO6E06LMdP6WmkJa6ySs9xh4dFMOvd2LT3Oq1KLIteQg6tCaLCl5RAV9_bunxjXlnMlzSSKtOTI1KfgdLo9c/s16000/CHAPTER%201%20%E2%80%94%20When%20the%20Wind%20First%20Touches%20the%20Heart.jpeg" },
+            { title: "अमरता की कीमत", author: "By Vijender Singh", url: "https://www.maniebook.online/2026/01/maniebookhindi.html?m=1", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhIsRL_5rjeCdKy-Vq46neXC5wA1nyOpqnGYG5eF4Kmikj21ObvSU6GKfZbHsuoSUN1Ctd52lAuQK_xUDCVpvwxfFtN46nB-26rh7iLxJIRbiEiGtv8OZOpGDxoQxqKN_9VMXRF1U5VdS-Tfzv_21lA9I4Gl1toerGpq5eZatAkpUzD60hUC22kI9BqzhdP/s2622/CHAPTER%201%20%E2%80%94%20When%20the%20Wind%20First%20Touches%20the%20Heart%20-%204.jpeg" },
+            { title: "वर्दी के उस पार", author: "By Manish Chaudhary", url: "https://www.maniebook.online/2026/01/blog-post_15.html?m=1", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgNClR3ODYJRzVNmjVfRONyB9eW5KusWWjUuupfIV_O2K_00ZpYnJpzU5EoGV8aIS6WcBaQfEI4ZMOm4ztNntD2y70LJBWxqXSDtJimIYVGGCtNjAlPqVTTovfGJeqkE6USLf3HIv1H32IVpA0lOqsuta_8bh4NZV6a5ZHrxp3D1_-8s-iZr0h_4GK3hJQr/s16000/CHAPTER%201%20%E2%80%94%20When%20the%20Wind%20First%20Touches%20the%20Heart%20-%205.jpeg" },
+            { title: "Silent Eyes", author: "By Monika Sharma", url: "https://www.maniebook.online/2026/01/silent-eyes-khamosh-nazrein.html?m=1", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjn7LnnloKIVV8ccthkzilMm7CK8bpMSqw2YUUnbeJ4gDN2SSLbifUlW5Oq3edI43mxbH1zhQd9t74Wtz291_Ay5Jvc5tRlIN5QQfuQq0QCvijf328M4FJikTdwT6YkZVpuWqfuLASCFC3zwvtTN9T13Nhwtg33UTAFODlheBmUKzrZD5kuUV1Q9_3KW302/s16000/CHAPTER%201%20%E2%80%94%20When%20the%20Wind%20First%20Touches%20the%20Heart.jpeg" },
+            { title: "वक्त की धार", author: "By नवनीत गुप्ता", url: "https://www.maniebook.online/2026/01/hindistory_0679415169.html?m=1", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjqVPwXuFAVU8RAqH6qukWu_XifCXB5kZkElVDsGiedudyeyLVZhyjxxEEIT1GZu2xo9wgACGjLGPa21ExV5J2hI0f_XECSItLk6wcWIkudefcVuk1CSd4VRZpAye84gy3vaQ3EndsM27L_VwqCz7TwgvOZ-W_wxeGkWg4ffisBOEGCKcDR18Fh4VnttM9g/s16000/CHAPTER%201%20—%20When%20the%20Wind%20First%20Touches%20the%20Heart.jpeg" },
+            { title: "EMOTION EK HAWA KI TARAH", author: "By Manish Chaudhary", url: "https://www.maniebook.online/2025/12/emotion-ek-hawa-ki-tarah-science-of.html?m=1", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjuKb9WGwm3BOHt2qDZSEyD_Z3InCBKsPndBbuoUV1xjksZFxp18_XHrGKDXBbUFBWXX8ttKeyC9y2Ovk32nDz2b_MQfv9Gn4rvdk-k-AVC_elGAiTvKCl2mWdDGiR90S_GuYs9uK99OOH5z3-tjPKZNXY_NUji2ewIb5QLLydCG-lgVzrvpc8fTXfyQrZV/s2622/CHAPTER%201%20%E2%80%94%20When%20the%20Wind%20First%20Touches%20the%20Heart%20-%201.jpeg" },
+            { title: "जंगल की परछाई", author: "By विवेक अवस्थी", url: "https://www.maniebook.online/2026/01/blog-post_4.html?m=1", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiR1tOO2r_muhHC2u4bA133NO_VTFVGFpYpl56OrrIXq7YHVAeuYFM4F3pG9E_rgVkWfvnMio2iKpGeENQ4jDitQAaAVp-A7jDIaDsXZdGM4RGDb9W2Xf2H5JO0lhwK0VGjeNNsNqcre3ma-DlZweq0jObDxfzQKb0ufFBRH4OfEh9TgJY7sPaAFWQCHu5A/s2622/CHAPTER%201%20%E2%80%94%20When%20the%20Wind%20First%20Touches%20the%20Heart%20-%203.jpeg" },
+            { title: "लाल बर्फ की रात", author: "By एंथनी डिसूजा", url: "https://www.maniebook.online/2026/01/hindistory.html?m=1", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhZG_-oOFl6D-LPvI_sAtp8EpBm5SKxyf-9ABePe7IiDnbYVRMyi8uIwZJ7hRx3-jqdq8NDbH4nzj8jsx2BPe4OyV-jM-KQnQJe3lgtELefm0Vxl554ChURmSDYQIi04N9GXOXUNlXSxQNWXk5VDHR7mARkBejkNNq7HzLQzO5cwGLi9N1ZOzWvRjoASbXm/s2622/CHAPTER%201%20%E2%80%94%20When%20the%20Wind%20First%20Touches%20the%20Heart%20-%206.jpeg" },
+            { title: "खुद से जीत", author: "By विवेक अवस्थी", url: "https://www.maniebook.online/2026/01/blog-post_9.html?m=1", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgjWrB3zbeRaXCMylf6uFcfMnyjUrVDHpgZ70re_vbCCCdo3Ct8-QGxRiJB8q93HVBh4o_LgBJmimdTilCGeHMi-qotPMpS2BgsQm9Aqi36RHeSoeIHem4HbuG_VK-dJ1wYHuqOAdhnGG8E8UZy46gPNrg1HLD0FfcaQRyodhXxu7U1JBNkxsU21rjw6064/s2622/CHAPTER%201%20%E2%80%94%20When%20the%20Wind%20First%20Touches%20the%20Heart%20-%207.jpeg" },
+            { title: "ख़ामोश दीवारें", author: "By विकास दुबे", url: "https://www.maniebook.online/2026/01/blog-post.html?m=1", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi4oGUfBK3BaCJM070taC74gIfCygJgp39jGyuT2k8cwLeHRiEerDdPFgDQFm41BCRzrUJbzMiiZhLllnxvHlIwfqF8sM88vcuC0IurorQ_-CvcY-WrdPQX2BsZ3VzjNnq2gXdl-1UkBfnUHJOtm2rbh1Izf8J-uxu7jFAhuTwkFW9rIFv_6EfthupVpm1c/s2622/CHAPTER%201%20%E2%80%94%20When%20the%20Wind%20First%20Touches%20the%20Heart%20-%208.jpeg" },
+            { title: "TWO LIVES, ONE PERSON", author: "By Manish Chaudhary", url: "https://www.maniebook.online/2026/01/two-lives-one-person_9.html?m=1", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgAdwVanqCKjxoSSTIiHpn1kcJm5f58N4maIpq35VZppyHlncwjBCMLjsamQrl0TTyBEk2XzLTR180dAdvnowbFPCYEjd2DSwvKnP6Eq5o1hofkaTOVTiatNOD6hgwzE1IX9Z_4v_5irVjTG9JY1snT764baXGtoLo-pok14rM8cEESA98nAtzZNUhjPhsR/s2622/CHAPTER%201%20%E2%80%94%20When%20the%20Wind%20First%20Touches%20the%20Heart%20-%209.jpeg" },
+            { title: "THE TASTE OF STRUGGLE", author: "By Manish Chaudhary", url: "https://www.maniebook.online/2025/12/the-taste-of-struggle-story-of-struggle.html?m=1", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgNvVaOKeBpgiCg2bKPRwEekpNMeJmIQJehjAHdJsHK94TH1PbJ2bx3zrBns0G0V6RZidO2q18hrRSAgcDAC2DiSOM5KeDCQIwsPj3BhqBgZS5Bu2BpZ1H8V6agRmbTrBf7FiTqyU2iIqhZZoZXNlecAf7AqhlTZSS-xCx06Q_al-s-RjB8ww1DoxL5pTIB/s2622/CHAPTER%201%20%E2%80%94%20When%20the%20Wind%20First%20Touches%20the%20Heart%20-%2013.jpeg" },
+            { title: "बीते कल की क़ीमत", author: "By मनीष चौधरी", url: "https://www.maniebook.online/2025/12/blog-post_20.html?m=1", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgh_cIH65hMi_Pwm5gt2pmcgn2lFzPjsbiAC0t3QaLGikzUwcVeUd0Jqqob4hyphenhyphen6hi1GNMZCFudhYsyD7WaMmG5NzukDMvMIXYMeiKF33_ovVGIodPpd9j_YXMcCzoqYzyPBF1KZtrpqgrr3vcqypKAZfCkejP6htarY2LTh4FruzvyaZlRDq72rhyphenhyphenT3nbrf/s2622/CHAPTER%201%20%E2%80%94%20When%20the%20Wind%20First%20Touches%20the%20Heart%20-%2014.jpeg" },
+            { title: "त्रिलोकनाथ शंभूः", author: "By मनीष चौधरी", url: "https://www.maniebook.online/2025/12/blog-post.html?m=1", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjWgMU8myn9LbMfqjRvAIbQb-IjTc0NoESeYsRw7GrcDF5RmdBQv_6dBzhtgCcmkReOe-XS34qr9Wl-o3V0D8rtdmI8ryXLY5JD7_TcGbNnr8YVdAZIlPIP6f8m_1MEllgaS6dyeGLatvJyCU9pxaZ7V83aPDk0dllYQfBxrVSidUIxQ1ZfZnJfg9447mbe/s2622/CHAPTER%201%20%E2%80%94%20When%20the%20Wind%20First%20Touches%20the%20Heart%20-%2015.jpeg" },
+            { title: "HASTE HASTE SOCHNE LAGE", author: "By Aditya Reddy", url: "https://www.maniebook.online/2025/12/haste-haste-sochne-lage-subtitle-lifes.html?m=1", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh6sg15pEmWWgyUAMQpPFs3eYomr2GtfCMG2WEIWyE7wkTp-kLZwadxhG_e8G_85lN1DEWNctvVGxwtagRrE_-x_DnaWxM2BtSn3B-iCUyqjYaqF1EkIRF__9Cqt9kC1i_v91m1DaSamPqUQsyzRqndjPRfj-TmAMnU2KpOAZvxuKt8LxwPizA0VODZpZNF/s16000/CHAPTER%201%20%E2%80%94%20When%20the%20Wind%20First%20Touches%20the%20Heart.jpeg" },
+            { title: "THE CHILD WHO WASN’T MINE", author: "By Manish Chaudhary", url: "https://www.maniebook.online/2025/12/the-child-who-wasnt-mine_27.html?m=1", img: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEht8BwvoHsfW6sJ21SXY9P7x3hjYDUtI_b1Tv-_TFMZe4ZZS5WUmVVQ1rlb954QDkMLDP_BXKJ1OSdu8M9RtsdlQg-mwS5v7W4xTnHKYsrWiaxMhbT5k6AeoMyKup6KUjTR0tLjZyOoT4793ibQrloVW2Psi8xw6KLwkMOlZBfDvkF1YibfBPMfT5CoykjU/s2622/CHAPTER%201%20%E2%80%94%20When%20the%20Wind%20First%20Touches%20the%20Heart%20-%2011.jpeg" }
+        ];
+
+        const gridContainer = document.getElementById('allBooksGrid');
+        allBooksData.forEach(book => {
+            const card = document.createElement('a');
+            card.className = 'book-card';
+            card.href = book.url;
+            card.innerHTML = `
+                <div class="book-3d-frame">
+                    ${book.badge ? `<img class="new-badge" src="${book.badge}" alt="Badge">` : ''}
+                    <div class="book-3d-inner">
+                        <img src="${book.img}" alt="${book.title}" loading="lazy">
+                    </div>
+                </div>
+                <div class="book-info">
+                    <div class="book-title">${book.title}</div>
+                    <div class="book-author">${book.author}</div>
+                </div>
+            `;
+            gridContainer.appendChild(card);
+        });
+
+        const sliderTrack = document.getElementById('bookslider-track');
+        allBooksData.forEach(book => {
+            const sCard = document.createElement('a');
+            sCard.className = 'bookslider-card';
+            sCard.href = book.url;
+            sCard.innerHTML = `
+                <div class="book-3d-frame">
+                    <div class="book-3d-inner">
+                        <img src="${book.img}" alt="${book.title}" loading="lazy">
+                    </div>
+                </div>
+            `;
+            sliderTrack.appendChild(sCard);
+        });
+
+        let bookIdx = 0;
+        setInterval(() => {
+            const visible = window.innerWidth <= 768 ? 3 : 4;
+            bookIdx += 2;
+            if (bookIdx > allBooksData.length - visible) bookIdx = 0;
+            const firstCard = sliderTrack.querySelector('.bookslider-card');
+            if (firstCard) {
+                const dist = bookIdx * (firstCard.offsetWidth + 14);
+                sliderTrack.style.transform = `translateX(-${dist}px)`;
+            }
+        }, 4000);
+
+        /* ================= POPUPS & WIDGETS ================= */
+        document.addEventListener('DOMContentLoaded', () => {
+            const popup = document.getElementById('autoPopup');
+            popup.style.display = 'flex';
+            document.getElementById('closePopupBtn').onclick = () => popup.style.display = 'none';
+            popup.onclick = (e) => { if (e.target === popup) popup.style.display = 'none'; };
+        });
+
+        function toggleWhatsNew() {
+            document.getElementById('whats-new-container').classList.toggle('active');
+        }
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 30) document.getElementById('whats-new-container').classList.add('active');
+        });
+
+        function openLib() {
+            document.getElementById('libOverlay').style.display = 'flex';
+            document.getElementById('libMain').style.display = 'block';
+            document.getElementById('libLoader').style.display = 'none';
+        }
+        function closeLib() { document.getElementById('libOverlay').style.display = 'none'; }
+        function startLoading(url) {
+            document.getElementById('libMain').style.display = 'none';
+            document.getElementById('libLoader').style.display = 'block';
+            setTimeout(() => { window.location.href = url; }, 2500);
+        }
+
+        function playVid(id) {
+            document.getElementById('vFrame').src = `https://www.youtube.com/embed/${id}?autoplay=1&rel=0`;
+            document.getElementById('vPop').style.display = 'flex';
+        }
+        function closeVid() {
+            document.getElementById('vFrame').src = '';
+            document.getElementById('vPop').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
